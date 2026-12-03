@@ -127,11 +127,11 @@ function problems(){const out=[];for(const it of items())for(const [k] of SIZES)
   if(q%s.pack)out.push(`${it.name} ${lbl}: comes in ${s.pack}s — try ${Math.floor(q/s.pack)*s.pack||s.pack} or ${Math.ceil(q/s.pack)*s.pack}`);
   else if(s.avail!=null&&q>s.avail)out.push(`${it.name} ${lbl}: only ${s.avail} available right now`)}return out}
 const SVC=[['ups_ground','ups','UPS Ground'],['usps_ground_advantage','usps','USPS Ground Advantage']];
-function shipEst(){ // 1 box (15x12x10) = 24 x 8oz or 8 x 24oz; 4oz = half an 8oz, pecans 0.6; weights 8.33/4.24/6.24/25 oz + 0.5 lb box; each box rounded up to the dollar
+function shipEst(){ // full 15x12x10 box = 24 x 8oz, 8 x 24oz, 48 x 4oz or ~28.5 x 6oz pecans, packed up to 25% over; weights 8.33/4.24/6.24/25 oz + 0.5 lb box; each box rounded up to the dollar
   if(!S.ship)return null; const tiers=(S.ship.tiers||[]).slice().sort((a,b)=>a.lb-b.lb);
   let w=0,vol=0; for(const it of items())for(const [k] of SIZES){const q=+S.qty[it.pid+'|'+k]||0; if(!q)continue;
-    if(k==='s24'){w+=q*25/16;vol+=q/8}else if(k==='s4'){w+=q*4.24/16;vol+=q/48}else if(it.pecan){w+=q*6.24/16;vol+=q*0.6/24}else{w+=q*8.33/16;vol+=q/24}}
-  if(!w)return null; const boxes=Math.max(1,Math.ceil(vol-0.0001)), bw=w/boxes+0.5;
+    if(k==='s24'){w+=q*25/16;vol+=q/8}else if(k==='s4'){w+=q*4.24/16;vol+=q/48}else if(it.pecan){w+=q*6.24/16;vol+=q/28.5}else{w+=q*8.33/16;vol+=q/24}}
+  if(!w)return null; const boxes=Math.max(1,Math.ceil(vol/1.25-0.0001)), bw=w/boxes+0.5;
   const opts=SVC.map(([code,key,name])=>{const ok=tiers.filter(t=>t[key]!=null); if(!ok.length)return null;
     const t=ok.find(x=>x.lb>=bw)||ok[ok.length-1]; return {code,name,est:boxes*Math.ceil(+t[key]),days:t[key+'_days']}}).filter(Boolean);
   if(!opts.length)return {boxes,opts:[]};

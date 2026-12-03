@@ -110,12 +110,13 @@ async function load(){
   if(!S.session)return;
   const uid=S.session.user.id;
   const [l,c,o]=await Promise.all([
-    sb.from('store_links').select('store,ignored').eq('user_id',uid).maybeSingle(),
+    sb.from('store_links').select('store,ignored,ships,ship_rates').eq('user_id',uid).maybeSingle(),
     sb.from('catalog').select('biz,items,updated_at').eq('id',1).maybeSingle(),
-    sb.from('orders').select('id,created_at,lines,note,total,bags,status').order('created_at',{ascending:false}).limit(8)
+    sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes').order('created_at',{ascending:false}).limit(8)
   ]);
   if(l.error||c.error||o.error){S.loadErr=true}else S.loadErr=false;
   S.link=l.data&&l.data.store&&!l.data.ignored?l.data.store:null;
+  S.ship=l.data&&l.data.ships?(l.data.ship_rates||{}):null;
   S.cat=c.data||null;S.orders=o.data||[];
   if(S.cat){const ok=new Set();for(const it of S.cat.items)for(const [k] of SIZES)if(it[k])ok.add(it.pid+'|'+k);for(const k in S.qty)if(!ok.has(k))delete S.qty[k];saveCart()}
   render();
@@ -125,6 +126,11 @@ function totals(){let t=0,bags=0;for(const it of items())for(const [k] of SIZES)
 function problems(){const out=[];for(const it of items())for(const [k] of SIZES){const s=it[k],q=+S.qty[it.pid+'|'+k]||0;if(!s||!q)continue;const lbl=sizeLabel(it,k);
   if(q%s.pack)out.push(`${it.name} ${lbl}: comes in ${s.pack}s — try ${Math.floor(q/s.pack)*s.pack||s.pack} or ${Math.ceil(q/s.pack)*s.pack}`);
   else if(s.avail!=null&&q>s.avail)out.push(`${it.name} ${lbl}: only ${s.avail} available right now`)}return out}
+function shipEst(){ // boxes from bag weight (~12.5 lb of product per 15x12x10 box), cheapest rate for that box weight, each box rounded up to the dollar
+  if(!S.ship)return null; const tiers=(S.ship.tiers||[]).slice().sort((a,b)=>a.lb-b.lb); if(!tiers.length)return {none:true};
+  let w=0; for(const it of items())for(const [k] of SIZES){const q=+S.qty[it.pid+'|'+k]||0; if(q) w+=q*(k==='s24'?1.65:k==='s4'?0.32:it.pecan?0.45:0.60)}
+  if(!w)return null; const boxes=Math.max(1,Math.ceil(w/12.5)), bw=w/boxes+0.5;
+  const t=tiers.find(x=>x.lb>=bw)||tiers[tiers.length-1]; return {boxes,est:boxes*Math.ceil(+t.amount)}}
 function setQty(key,v){v=Math.max(0,Math.floor(+String(v).replace(/[^\d]/g,'')||0));if(v)S.qty[key]=v;else delete S.qty[key];saveCart();render()}
 
 async function sendOrder(){
@@ -133,9 +139,10 @@ async function sendOrder(){
   const lines=Object.entries(S.qty).map(([k,q])=>{const [pid,s]=k.split('|');return {pid,s,q:+q}}).filter(l=>l.q&&by[l.pid]);
   const sum=lines.map(l=>`${by[l.pid].name} ${sizeLabel(by[l.pid],l.s)}: ${l.q} bags`).join('\n');
   const note=(($('#note')||{}).value||S.note||'').trim();
-  if(!await confirmBox(`Send this order to Mama Hen?\n\n${sum}${note?'\n\nNote: '+note:''}\n\nTotal ${money(T.t)}`))return;
+  const SE=shipEst();
+  if(!await confirmBox(`Send this order to Mama Hen?\n\n${sum}${note?'\n\nNote: '+note:''}\n\nTotal ${money(T.t)}${SE&&SE.est!=null?`\nEst. shipping ~${money(SE.est)} (${SE.boxes} box${SE.boxes>1?'es':''}), billed at the actual label cost`:''}`))return;
   S.busy=true;render();
-  const {data,error}=await sb.from('orders').insert({lines,note}).select('id,created_at,lines,note,total,bags,status').single();
+  const {data,error}=await sb.from('orders').insert({lines,note}).select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes').single();
   S.busy=false;
   if(error){toast(error.message||'Could not send the order',true);render();load();return}
   S.qty={};S.note='';saveCart();S.orders=[data,...S.orders].slice(0,8);
@@ -154,7 +161,7 @@ function render(){
   if(aid){const el=document.getElementById(aid);if(el&&el.tagName==='INPUT')el.focus()}
 }
 function screen(){
-  if(!S.session) return S.codeSent?`<div class="card signin"><h2>Check your email</h2><p class="small">We sent a sign-in code to <b>${esc(S.email)}</b>. Type it here and press Enter. (You can also just tap the link in that email.)</p>
+  if(!S.session) return S.codeSent?`<div class="card signin"><h2>Check your email</h2><p class="small">We sent a sign-in code to <b>${esc(S.email)}</b>. Type it here and press Enter. Not in your inbox after a minute? Check Junk or Spam.</p>
     ${S.err?`<div class="banner red mb">${esc(S.err)}</div>`:''}
     <label class="field">Code<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" onkeydown="if(event.key==='Enter')checkCode()"></label>
     <div class="row mt"><button class="btn ghost" onclick="S.codeSent=false;S.err='';render()">Use a different email</button><span class="spacer"></span><button class="btn pri" ${S.busy?'disabled':''} onclick="checkCode()">${S.busy?'Checking…':'Sign in'}</button></div></div>`
@@ -166,7 +173,7 @@ function screen(){
   if(S.loadErr&&!S.cat&&S.link) return `<div class="banner red">Can’t reach the order list right now. Check your internet and press Ctrl+R.</div>`;
   if(!S.link) return `<div class="card signin"><h2>Thanks for signing in!</h2><p>Mama Hen will connect your login to your store, usually within a few hours. Once that’s done, this page turns into your order form — just come back to this same page.</p><div class="row"><span class="spacer"></span><button class="btn" onclick="load()">Check again</button></div></div>`;
   if(!S.cat||!items().length) return `<div class="card">The flavor list is being set up. Please check back soon.</div>`;
-  const T=totals(),bad=problems(),list=items();
+  const T=totals(),bad=problems(),list=items(),SE=shipEst();
   const has4=list.some(i=>i.s4),has24=list.some(i=>i.s24);
   const slot=(it,k)=>{const s=it[k];if(!s)return `<div class="slot none"><span>-</span><input disabled></div>`;
     const key=it.pid+'|'+k,q=S.qty[key]||'',out=s.avail===0,wrong=q&&(q%s.pack||(s.avail!=null&&q>s.avail));
@@ -179,13 +186,13 @@ function screen(){
   const stPill=s=>`<span class="pill ${s==='Delivered'?'p-green':s==='Received'?'p-blue':s==='Cancelled'?'p-red':'p-gray'}">${esc(s)}</span>`;
   const byPid=Object.fromEntries(list.map(i=>[i.pid,i]));
   return `<div class="row mb"><div><h2>Order for ${esc(S.link)}</h2><div class="small">Type the number of <b>bags</b> and press Enter: 8oz in 3s, 4oz in 6s, 24oz singles.</div></div></div>
-  <div class="totalbar mb"><div>Bags <b>${T.bags}</b></div><div>Total <b>${money(T.t)}</b></div><span class="spacer"></span>${T.bags?`<button class="btn ghost" onclick="S.qty={};saveCart();render()">Clear</button>`:''}<button class="btn pri" ${!T.bags||bad.length||S.busy?'disabled':''} onclick="sendOrder()">${S.busy?'Sending…':'Send order'}</button></div>
+  <div class="totalbar mb"><div>Bags <b>${T.bags}</b></div><div>Total <b>${money(T.t)}</b></div>${SE&&SE.est!=null?`<div title="Estimate from today's carrier rates. You're billed the actual label cost, rounded up to the dollar.">Est. shipping <b>~${money(SE.est)}</b> <span class="small">(${SE.boxes} box${SE.boxes>1?'es':''})</span></div>`:S.ship&&T.bags?'<div class="small">Shipping added when it ships</div>':''}<span class="spacer"></span>${T.bags?`<button class="btn ghost" onclick="S.qty={};saveCart();render()">Clear</button>`:''}<button class="btn pri" ${!T.bags||bad.length||S.busy?'disabled':''} onclick="sendOrder()">${S.busy?'Sending…':'Send order'}</button></div>
   ${bad.length?`<div class="banner red mb">${bad.map(esc).join('<br>')}</div>`:''}
   ${pec.length?'<div class="grp">Pretzels</div>':''}<div class="flv">${pretz.map(row).join('')}</div>
   ${pec.length?`<div class="grp">Candied pecans <span style="text-transform:none;letter-spacing:0;font-weight:500">— 6oz bags in 3s</span></div><div class="flv">${pec.map(row).join('')}</div>`:''}
   <div class="card mt"><label class="field">Note for Mama Hen (optional)<input type="text" id="note" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value" onkeydown="if(event.key==='Enter')this.blur()"></label></div>
   <div class="card mt"><div class="row"><h2>Your recent orders</h2><span class="spacer"></span><button class="btn ghost" onclick="load()">Refresh</button></div>
-   ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>· ${o.bags} bags · ${money(o.total)}</span><span class="spacer"></span>${stPill(o.status)}
+   ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>· ${o.bags} bags · ${money(o.total)}${o.ship_est!=null?' + ~'+money(o.ship_est)+' shipping':''}</span><span class="spacer"></span>${stPill(o.status)}
      <div class="det">${(o.lines||[]).map(l=>`${esc(byPid[l.pid]?byPid[l.pid].name:l.pid)} ${byPid[l.pid]?sizeLabel(byPid[l.pid],l.s):''} ×${l.q}`).join(' · ')}${o.note?' · Note: '+esc(o.note):''}</div></div>`).join('')
    :'<div class="small mt">No orders yet.</div>'}
    <div class="small mt">Sent = Mama Hen hasn’t opened it yet · Received = on the list · Delivered = dropped off</div></div>`;

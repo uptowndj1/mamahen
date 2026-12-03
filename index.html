@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mama Hen's Wholesale Orders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2418;--muted:#7a6e5c;--line:#e6dccb;--green:#2f5d46;--green-2:#e3eee6;--mustard:#c8932b;--mustard-2:#fbf0d9;--red:#b4442f;--red-2:#f8e3de;--blue:#3a6280;--blue-2:#e2ebf2;--radius:14px;--shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+h1{font-size:24px}h2{font-size:19px}
+a{color:var(--green)}
+button{font:inherit;cursor:pointer}
+input{font:inherit;color:inherit}
+header{background:var(--green);color:#f3efe4;padding:12px 16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .hen{font-size:30px;line-height:1}
+header h1{color:#fff;font-size:22px}
+header .sub{color:#d7e6dc;font-size:13px}
+header .who{margin-left:auto;font-size:13px;text-align:right}
+header .who a{color:#fbf0d9}
+main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.mt{margin-top:12px}.mb{margin-bottom:12px}
+.small{font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 16px;font-weight:600;color:var(--ink)}
+.btn.pri{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--green);padding:9px 8px}
+.btn:disabled{opacity:.45;cursor:default}
+.banner{border-radius:10px;padding:10px 14px;font-size:14px}
+.banner.red{background:var(--red-2);color:var(--red)}
+.banner.green{background:var(--green-2);color:var(--green)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-green{background:var(--green-2);color:var(--green)}.p-blue{background:var(--blue-2);color:var(--blue)}.p-gray{background:#eee8dc;color:var(--muted)}.p-red{background:var(--red-2);color:var(--red)}
+.field{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.field input{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+.signin{max-width:430px;margin:30px auto}
+/* totals bar */
+.totalbar{position:sticky;top:0;z-index:5;background:var(--mustard-2);border:1px solid #ecd9ae;border-radius:12px;padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.totalbar b{font:700 19px Fraunces,serif}
+/* flavor grid */
+.flv{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px}
+.f{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 11px;min-height:48px;min-width:0}
+.f.has{border-color:var(--mustard);background:var(--mustard-2)}
+.f .nm{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.2}
+.slot{display:flex;flex-direction:column;align-items:center;width:58px;flex:0 0 58px}
+.slot span{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.1;white-space:nowrap}
+.slot input{width:54px;padding:6px 2px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
+.slot input.bad{border-color:var(--red);background:var(--red-2)}
+.slot input:disabled{background:#f1ece2}
+.slot.none{visibility:hidden}
+.grp{font:600 13px Inter;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px}
+.ord{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #f0e9dc;font-size:14px}
+.ord:last-child{border-bottom:none}
+.ord .det{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+@media (max-width:480px){.totalbar{gap:8px;padding:8px 10px}.totalbar b{font-size:17px}.totalbar .btn.pri{padding:8px 12px}.slot{width:52px;flex-basis:52px}.slot input{width:50px}.f{padding-left:9px}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;z-index:20;max-width:92vw}
+.modal{position:fixed;inset:0;background:rgba(30,20,5,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:12px}
+.modal .card{max-width:460px;width:100%;max-height:88vh;overflow:auto}
+.modal pre{font:14px/1.5 Inter,sans-serif;white-space:pre-wrap;margin:8px 0}
+@media (max-width:340px){.f{flex-wrap:wrap}.f .nm{flex-basis:100%}.slot{flex:1 1 0;width:auto}.slot input{width:100%}header h1{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="in"><div class="hen">🐔</div><div><h1 id="biz">Mama Hen’s Southern Pantry</h1><div class="sub">Wholesale ordering</div></div><div class="who" id="who"></div></div></header>
+<main id="main"><div class="card">Loading…</div></main>
+<div id="toast"></div>
+<script>
+const SUPABASE_URL='https://ojcttimxwjngbcbvqbfb.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_T1_kT6jkC79dnRKnvKdzyg_GBHVvO-w';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n||0).toFixed(2);
+const SIZES=[['s8',3],['s4',6],['s24',1]];
+const S={session:null,link:undefined,cat:null,orders:[],qty:{},note:'',email:'',codeSent:false,busy:false,err:''};
+try{const d=JSON.parse(localStorage.getItem('mhCart')||'{}');if(d&&typeof d==='object')S.qty=d}catch(e){}
+function saveCart(){try{localStorage.setItem('mhCart',JSON.stringify(S.qty))}catch(e){}}
+function toast(m,bad){const t=$('#toast');t.textContent=m;t.style.background=bad?'#b4442f':'#2b2418';t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',4500)}
+function sizeLabel(it,k){return k==='s8'?(it.pecan?'6oz':'8oz'):k==='s4'?'4oz':'24oz'}
+
+/* ---------- sign in ---------- */
+async function sendCode(){
+  const em=($('#em').value||'').trim().toLowerCase();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){S.err='Please type your email address.';render();return}
+  S.email=em;S.busy=true;S.err='';render();
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}});
+  S.busy=false;
+  if(error){S.err=/rate|seconds|limit/i.test(error.message)?'Too many sign-in emails just now. Please wait a few minutes and try again.':'Couldn’t send the code — '+error.message;render();return}
+  S.codeSent=true;render();setTimeout(()=>$('#code')&&$('#code').focus(),50)
+}
+async function checkCode(){
+  const tok=($('#code').value||'').replace(/\D/g,'');
+  if(tok.length<6){S.err='Type the code from the email.';render();return}
+  S.busy=true;S.err='';render();
+  const {error}=await sb.auth.verifyOtp({email:S.email,token:tok,type:'email'});
+  S.busy=false;
+  if(error){S.err='That code didn’t work. Check the newest email, or send a new code.';render();return}
+}
+async function signOut(){await sb.auth.signOut();S.link=undefined;S.cat=null;S.orders=[];S.codeSent=false;render()}
+
+/* ---------- data ---------- */
+async function load(){
+  if(!S.session)return;
+  const uid=S.session.user.id;
+  const [l,c,o]=await Promise.all([
+    sb.from('store_links').select('store,ignored').eq('user_id',uid).maybeSingle(),
+    sb.from('catalog').select('biz,items,updated_at').eq('id',1).maybeSingle(),
+    sb.from('orders').select('id,created_at,lines,note,total,bags,status').order('created_at',{ascending:false}).limit(8)
+  ]);
+  if(l.error||c.error||o.error){S.loadErr=true}else S.loadErr=false;
+  S.link=l.data&&l.data.store&&!l.data.ignored?l.data.store:null;
+  S.cat=c.data||null;S.orders=o.data||[];
+  if(S.cat){const ok=new Set();for(const it of S.cat.items)for(const [k] of SIZES)if(it[k])ok.add(it.pid+'|'+k);for(const k in S.qty)if(!ok.has(k))delete S.qty[k];saveCart()}
+  render();
+}
+function items(){return (S.cat&&S.cat.items)||[]}
+function totals(){let t=0,bags=0;for(const it of items())for(const [k] of SIZES){const s=it[k],q=+S.qty[it.pid+'|'+k]||0;if(s&&q){t+=q/s.pack*s.price;bags+=q}}return {t:Math.round(t*100)/100,bags}}
+function problems(){const out=[];for(const it of items())for(const [k] of SIZES){const s=it[k],q=+S.qty[it.pid+'|'+k]||0;if(!s||!q)continue;const lbl=sizeLabel(it,k);
+  if(q%s.pack)out.push(`${it.name} ${lbl}: comes in ${s.pack}s — try ${Math.floor(q/s.pack)*s.pack||s.pack} or ${Math.ceil(q/s.pack)*s.pack}`);
+  else if(s.avail!=null&&q>s.avail)out.push(`${it.name} ${lbl}: only ${s.avail} available right now`)}return out}
+function setQty(key,v){v=Math.max(0,Math.floor(+String(v).replace(/[^\d]/g,'')||0));if(v)S.qty[key]=v;else delete S.qty[key];saveCart();render()}
+
+async function sendOrder(){
+  const T=totals();if(!T.bags||problems().length||S.busy)return;
+  const by=Object.fromEntries(items().map(i=>[i.pid,i]));
+  const lines=Object.entries(S.qty).map(([k,q])=>{const [pid,s]=k.split('|');return {pid,s,q:+q}}).filter(l=>l.q&&by[l.pid]);
+  const sum=lines.map(l=>`${by[l.pid].name} ${sizeLabel(by[l.pid],l.s)}: ${l.q} bags`).join('\n');
+  const note=(($('#note')||{}).value||S.note||'').trim();
+  if(!await confirmBox(`Send this order to Mama Hen?\n\n${sum}${note?'\n\nNote: '+note:''}\n\nTotal ${money(T.t)}`))return;
+  S.busy=true;render();
+  const {data,error}=await sb.from('orders').insert({lines,note}).select('id,created_at,lines,note,total,bags,status').single();
+  S.busy=false;
+  if(error){toast(error.message||'Could not send the order',true);render();load();return}
+  S.qty={};S.note='';saveCart();S.orders=[data,...S.orders].slice(0,8);
+  toast('Order sent — thank you!');render();window.scrollTo({top:0,behavior:'smooth'})
+}
+function confirmBox(text){return new Promise(res=>{const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="card"><h2>Send order?</h2><pre>${esc(text.replace(/^Send this order to Mama Hen\?\n\n/,''))}</pre><div class="row"><span class="spacer"></span><button class="btn" id="cNo">Back</button><button class="btn pri" id="cYes">Send order</button></div></div>`;
+  document.body.appendChild(m);const done=v=>{m.remove();res(v)};m.querySelector('#cNo').onclick=()=>done(false);m.querySelector('#cYes').onclick=()=>done(true);m.querySelector('#cYes').focus()})}
+
+/* ---------- screens ---------- */
+function render(){
+  const ae=document.activeElement,aid=ae&&ae.id;
+  $('#who').innerHTML=S.session?`${esc(S.session.user.email)}<br><a href="#" onclick="signOut();return false">Sign out</a>`:'';
+  if(S.cat&&S.cat.biz)$('#biz').textContent=S.cat.biz;
+  $('#main').innerHTML=screen();
+  if(aid){const el=document.getElementById(aid);if(el&&el.tagName==='INPUT')el.focus()}
+}
+function screen(){
+  if(!S.session) return S.codeSent?`<div class="card signin"><h2>Check your email</h2><p class="small">We sent a sign-in code to <b>${esc(S.email)}</b>. Type it here and press Enter. (You can also just tap the link in that email.)</p>
+    ${S.err?`<div class="banner red mb">${esc(S.err)}</div>`:''}
+    <label class="field">Code<input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" onkeydown="if(event.key==='Enter')checkCode()"></label>
+    <div class="row mt"><button class="btn ghost" onclick="S.codeSent=false;S.err='';render()">Use a different email</button><span class="spacer"></span><button class="btn pri" ${S.busy?'disabled':''} onclick="checkCode()">${S.busy?'Checking…':'Sign in'}</button></div></div>`
+  :`<div class="card signin"><h2>Sign in to order</h2><p class="small">Type your store’s email and we’ll send you a sign-in code. No password needed.</p>
+    ${S.err?`<div class="banner red mb">${esc(S.err)}</div>`:''}
+    <label class="field">Email<input id="em" type="email" autocomplete="email" value="${esc(S.email)}" onkeydown="if(event.key==='Enter')sendCode()"></label>
+    <div class="row mt"><span class="spacer"></span><button class="btn pri" ${S.busy?'disabled':''} onclick="sendCode()">${S.busy?'Sending…':'Send me a code'}</button></div></div>`;
+  if(S.link===undefined) return `<div class="card">Loading your order form…</div>`;
+  if(S.loadErr&&!S.cat&&S.link) return `<div class="banner red">Can’t reach the order list right now. Check your internet and press Ctrl+R.</div>`;
+  if(!S.link) return `<div class="card signin"><h2>Thanks for signing in!</h2><p>Mama Hen will connect your login to your store, usually within a few hours. Once that’s done, this page turns into your order form — just come back to this same page.</p><div class="row"><span class="spacer"></span><button class="btn" onclick="load()">Check again</button></div></div>`;
+  if(!S.cat||!items().length) return `<div class="card">The flavor list is being set up. Please check back soon.</div>`;
+  const T=totals(),bad=problems(),list=items();
+  const has4=list.some(i=>i.s4),has24=list.some(i=>i.s24);
+  const slot=(it,k)=>{const s=it[k];if(!s)return `<div class="slot none"><span>-</span><input disabled></div>`;
+    const key=it.pid+'|'+k,q=S.qty[key]||'',out=s.avail===0,wrong=q&&(q%s.pack||(s.avail!=null&&q>s.avail));
+    const id='q_'+key.replace(/[^a-z0-9]/gi,'_');
+    const tip=out?'Out right now':`Comes in ${s.pack}s · ${money(s.price)} per ${s.pack===1?'bag':s.pack}`+(s.avail!=null?` · up to ${s.avail}`:'');
+    return `<div class="slot" title="${esc(tip)}"><span>${sizeLabel(it,k)}${s.pack>1?' ·'+s.pack+'s':''}</span><input id="${id}" class="${wrong?'bad':''}" type="text" inputmode="numeric" value="${q}" ${out?'disabled placeholder="out"':''} onkeydown="if(event.key==='Enter')this.blur()" onchange="setQty('${key}',this.value)"></div>`};
+  const row=it=>{const on=SIZES.some(([k])=>S.qty[it.pid+'|'+k]);
+    return `<div class="f${on?' has':''}"><div class="nm">${esc(it.name)}</div>${slot(it,'s8')}${has4?slot(it,'s4'):''}${has24?slot(it,'s24'):''}</div>`};
+  const pretz=list.filter(i=>!i.pecan),pec=list.filter(i=>i.pecan);
+  const stPill=s=>`<span class="pill ${s==='Delivered'?'p-green':s==='Received'?'p-blue':s==='Cancelled'?'p-red':'p-gray'}">${esc(s)}</span>`;
+  const byPid=Object.fromEntries(list.map(i=>[i.pid,i]));
+  return `<div class="row mb"><div><h2>Order for ${esc(S.link)}</h2><div class="small">Type the number of <b>bags</b> and press Enter: 8oz in 3s, 4oz in 6s, 24oz singles.</div></div></div>
+  <div class="totalbar mb"><div>Bags <b>${T.bags}</b></div><div>Total <b>${money(T.t)}</b></div><span class="spacer"></span>${T.bags?`<button class="btn ghost" onclick="S.qty={};saveCart();render()">Clear</button>`:''}<button class="btn pri" ${!T.bags||bad.length||S.busy?'disabled':''} onclick="sendOrder()">${S.busy?'Sending…':'Send order'}</button></div>
+  ${bad.length?`<div class="banner red mb">${bad.map(esc).join('<br>')}</div>`:''}
+  ${pec.length?'<div class="grp">Pretzels</div>':''}<div class="flv">${pretz.map(row).join('')}</div>
+  ${pec.length?`<div class="grp">Candied pecans <span style="text-transform:none;letter-spacing:0;font-weight:500">— 6oz bags in 3s</span></div><div class="flv">${pec.map(row).join('')}</div>`:''}
+  <div class="card mt"><label class="field">Note for Mama Hen (optional)<input type="text" id="note" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value" onkeydown="if(event.key==='Enter')this.blur()"></label></div>
+  <div class="card mt"><div class="row"><h2>Your recent orders</h2><span class="spacer"></span><button class="btn ghost" onclick="load()">Refresh</button></div>
+   ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>· ${o.bags} bags · ${money(o.total)}</span><span class="spacer"></span>${stPill(o.status)}
+     <div class="det">${(o.lines||[]).map(l=>`${esc(byPid[l.pid]?byPid[l.pid].name:l.pid)} ${byPid[l.pid]?sizeLabel(byPid[l.pid],l.s):''} ×${l.q}`).join(' · ')}${o.note?' · Note: '+esc(o.note):''}</div></div>`).join('')
+   :'<div class="small mt">No orders yet.</div>'}
+   <div class="small mt">Sent = Mama Hen hasn’t opened it yet · Received = on the list · Delivered = dropped off</div></div>`;
+}
+
+sb.auth.onAuthStateChange((ev,session)=>{const was=S.session&&S.session.user.id;S.session=session;
+  if(!session){render();return}
+  if(was!==session.user.id){S.err='';S.codeSent=false;if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);setTimeout(load,0)}else render()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.session)load()});
+setInterval(()=>{if(document.visibilityState==='visible'&&S.session&&!S.busy&&!document.activeElement.matches('input'))load()},120000);
+sb.auth.getSession().then(({data})=>{S.session=data.session;if(S.session)load();else render()});
+</script>
+</body>
+</html>

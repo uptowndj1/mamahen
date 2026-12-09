@@ -50,6 +50,8 @@ main{max-width:1100px;margin:0 auto;padding:14px 12px 60px}
 .f{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 11px;min-height:48px;min-width:0}
 .f.has{border-color:var(--mustard);background:var(--mustard-2)}
 .f .nm{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:1.2}
+.f .pr{font-weight:500;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3}
+.f .pr span{white-space:nowrap}
 .slot{display:flex;flex-direction:column;align-items:center;width:58px;flex:0 0 58px}
 .slot span{font-size:10.5px;color:var(--muted);font-weight:600;line-height:1.1;white-space:nowrap}
 .slot input{width:54px;padding:6px 2px;text-align:center;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:16px}
@@ -190,7 +192,8 @@ function screen(){
     const tip=out?'Out right now':`Comes in ${s.pack}s · ${money(s.price)} per ${s.pack===1?'bag':s.pack}`+(s.avail!=null?` · up to ${s.avail}`:'');
     return `<div class="slot" title="${esc(tip)}"><span>${sizeLabel(it,k)}</span><input id="${id}" class="${wrong?'bad':''}" type="text" inputmode="numeric" value="${q}" ${out?'disabled placeholder="out"':''} onkeydown="if(event.key==='Enter')this.blur()" onchange="setQty('${key}',this.value)"></div>`};
   const row=it=>{const on=SIZES.some(([k])=>S.qty[it.pid+'|'+k]);
-    return `<div class="f${on?' has':''}"><div class="nm">${esc(it.name)}</div>${slot(it,'s8')}${has4?slot(it,'s4'):''}${has24?slot(it,'s24'):''}</div>`};
+    const pr=SIZES.filter(([k])=>it[k]).map(([k])=>{const s=it[k],p='$'+(+s.price%1?(+s.price).toFixed(2):+s.price);return `<span>${esc(sizeLabel(it,k)+' '+(s.pack>1?s.pack+' for '+p:p))}</span>`}).join(' · ');
+    return `<div class="f${on?' has':''}"><div class="nm">${esc(it.name)}<div class="pr">${pr}</div></div>${slot(it,'s8')}${has4?slot(it,'s4'):''}${has24?slot(it,'s24'):''}</div>`};
   const pretz=list.filter(i=>!i.pecan),pec=list.filter(i=>i.pecan);
   const stPill=s=>`<span class="pill ${s==='Delivered'?'p-green':s==='Received'?'p-blue':s==='Cancelled'?'p-red':'p-gray'}">${esc(s)}</span>`;
   const byPid=Object.fromEntries(list.map(i=>[i.pid,i]));

@@ -111,12 +111,13 @@ async function load(){
   if(!S.session)return;
   const uid=S.session.user.id;
   const [l,c,o]=await Promise.all([
-    sb.from('store_links').select('store,ignored,ships,ship_rates').eq('user_id',uid).maybeSingle(),
+    sb.from('store_links').select('store,ignored,ships,ship_rates,display_name').eq('user_id',uid).maybeSingle(),
     sb.from('catalog').select('biz,items,updated_at').eq('id',1).maybeSingle(),
     sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service').order('created_at',{ascending:false}).limit(8)
   ]);
   if(l.error||c.error||o.error){S.loadErr=true}else S.loadErr=false;
   S.link=l.data&&l.data.store&&!l.data.ignored?l.data.store:null;
+  S.name=S.link&&l.data.display_name?l.data.display_name:'';
   S.ship=l.data&&l.data.ships?(l.data.ship_rates||{}):null;
   S.cat=c.data||null;S.orders=o.data||[];
   if(S.cat){const ok=new Set();for(const it of S.cat.items)for(const [k] of SIZES)if(it[k])ok.add(it.pid+'|'+k);for(const k in S.qty)if(!ok.has(k))delete S.qty[k];saveCart()}
@@ -179,7 +180,7 @@ function screen(){
     <div class="row mt"><span class="spacer"></span><button class="btn pri" ${S.busy?'disabled':''} onclick="sendCode()">${S.busy?'Sending…':'Send me a code'}</button></div></div>`;
   if(S.link===undefined) return `<div class="card">Loading your order form…</div>`;
   if(S.loadErr&&!S.cat&&S.link) return `<div class="banner red">Can’t reach the order list right now. Check your internet and press Ctrl+R.</div>`;
-  if(!S.link) return `<div class="card signin"><h2>Thanks for signing in!</h2><p>Mama Hen will connect your login to your store, usually within a few hours. Once that’s done, this page turns into your order form — just come back to this same page.</p><div class="row"><span class="spacer"></span><button class="btn" onclick="load()">Check again</button></div></div>`;
+  if(!S.link) return `<div class="card signin"><h2>Thanks for signing in!</h2><p>Mama Hen will connect your login to your store, usually the same day. Once that’s done, this page turns into your order form by itself (it checks every few seconds), or come back to this same page later.</p><div class="row"><span class="spacer"></span><button class="btn" onclick="load()">Check again</button></div></div>`;
   if(!S.cat||!items().length) return `<div class="card">The flavor list is being set up. Please check back soon.</div>`;
   const T=totals(),bad=problems(),list=items(),SE=shipEst();
   const has4=list.some(i=>i.s4),has24=list.some(i=>i.s24);
@@ -193,7 +194,7 @@ function screen(){
   const pretz=list.filter(i=>!i.pecan),pec=list.filter(i=>i.pecan);
   const stPill=s=>`<span class="pill ${s==='Delivered'?'p-green':s==='Received'?'p-blue':s==='Cancelled'?'p-red':'p-gray'}">${esc(s)}</span>`;
   const byPid=Object.fromEntries(list.map(i=>[i.pid,i]));
-  return `<div class="row mb"><div><h2>Order for ${esc(S.link)}</h2><div class="small">Type the number of <b>bags</b> and press Enter: 8oz in 3s, 4oz in 6s, 24oz singles.</div></div></div>
+  return `<div class="row mb"><div><h2>${S.name?'Order for '+esc(S.name):'Place your order'}</h2><div class="small">Type the number of <b>bags</b> and press Enter: 8oz in 3s, 4oz in 6s, 24oz singles.</div></div></div>
   <div class="totalbar mb"><div>Bags <b>${T.bags}</b></div><div>Total <b>${money(T.t)}</b></div>${SE&&SE.pick?`<div title="Estimate from current carrier rates. You're billed the actual label cost, rounded up to the dollar.">Shipping <b>~${money(SE.pick.est)}</b></div>`:S.ship&&T.bags?'<div class="small">Shipping added when it ships</div>':''}<span class="spacer"></span>${T.bags?`<button class="btn ghost" onclick="S.qty={};saveCart();render()">Clear</button>`:''}<button class="btn pri" ${!T.bags||bad.length||S.busy?'disabled':''} onclick="sendOrder()">${S.busy?'Sending…':'Send order'}</button></div>
   ${SE&&SE.opts&&SE.opts.length?`<div class="card mb" style="padding:10px 12px"><div class="row" style="gap:8px"><b style="font-size:14px">Ship by</b><span class="small">${SE.boxes} box${SE.boxes>1?'es':''} · estimate, billed at the actual label cost</span></div>
    <div class="row mt" style="gap:8px;margin-top:8px">${SE.opts.map(o=>`<button class="btn" onclick="S.svc='${o.code}';render()" style="flex:1 1 200px;text-align:left;${o.code===S.svc?'border-color:var(--green);background:var(--green-2)':''}">${o.code===S.svc?'● ':'○ '}${esc(o.name)} <b>~${money(o.est)}</b>${o.days?`<span class="small"> · about ${o.days} day${o.days>1?'s':''}</span>`:''}</button>`).join('')}</div></div>`:''}
@@ -213,6 +214,7 @@ sb.auth.onAuthStateChange((ev,session)=>{const was=S.session&&S.session.user.id;
   if(was!==session.user.id){S.err='';S.codeSent=false;if(location.hash.includes('access_token'))history.replaceState(null,'',location.pathname);setTimeout(load,0)}else render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.session)load()});
 setInterval(()=>{if(document.visibilityState==='visible'&&S.session&&!S.busy&&!document.activeElement.matches('input'))load()},120000);
+setInterval(()=>{if(document.visibilityState==='visible'&&S.session&&S.link===null&&!S.busy)load()},15000); // waiting to be linked: check often
 sb.auth.getSession().then(({data})=>{S.session=data.session;if(S.session)load();else render()});
 </script>
 </body>

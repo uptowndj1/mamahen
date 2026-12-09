@@ -188,7 +188,7 @@ function screen(){
     const key=it.pid+'|'+k,q=S.qty[key]||'',out=s.avail===0,wrong=q&&(q%s.pack||(s.avail!=null&&q>s.avail));
     const id='q_'+key.replace(/[^a-z0-9]/gi,'_');
     const tip=out?'Out right now':`Comes in ${s.pack}s · ${money(s.price)} per ${s.pack===1?'bag':s.pack}`+(s.avail!=null?` · up to ${s.avail}`:'');
-    return `<div class="slot" title="${esc(tip)}"><span>${sizeLabel(it,k)}${s.pack>1?' ·'+s.pack+'s':''}</span><input id="${id}" class="${wrong?'bad':''}" type="text" inputmode="numeric" value="${q}" ${out?'disabled placeholder="out"':''} onkeydown="if(event.key==='Enter')this.blur()" onchange="setQty('${key}',this.value)"></div>`};
+    return `<div class="slot" title="${esc(tip)}"><span>${sizeLabel(it,k)}</span><input id="${id}" class="${wrong?'bad':''}" type="text" inputmode="numeric" value="${q}" ${out?'disabled placeholder="out"':''} onkeydown="if(event.key==='Enter')this.blur()" onchange="setQty('${key}',this.value)"></div>`};
   const row=it=>{const on=SIZES.some(([k])=>S.qty[it.pid+'|'+k]);
     return `<div class="f${on?' has':''}"><div class="nm">${esc(it.name)}</div>${slot(it,'s8')}${has4?slot(it,'s4'):''}${has24?slot(it,'s24'):''}</div>`};
   const pretz=list.filter(i=>!i.pecan),pec=list.filter(i=>i.pecan);

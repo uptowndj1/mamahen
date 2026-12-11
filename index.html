@@ -115,7 +115,7 @@ async function load(){
   const [l,c,o]=await Promise.all([
     sb.from('store_links').select('store,ignored,ships,ship_rates,display_name').eq('user_id',uid).maybeSingle(),
     sb.from('catalog').select('biz,items,updated_at').eq('id',1).maybeSingle(),
-    sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service').order('created_at',{ascending:false}).limit(8)
+    sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service,placed_by').order('created_at',{ascending:false}).limit(8)
   ]);
   if(l.error||c.error||o.error){S.loadErr=true}else S.loadErr=false;
   S.link=l.data&&l.data.store&&!l.data.ignored?l.data.store:null;
@@ -153,7 +153,7 @@ async function sendOrder(){
   if(!await confirmBox(`Send this order to Mama Hen?\n\n${sum}${note?'\n\nNote: '+note:''}\n\nTotal ${money(T.t)}${SE&&SE.pick?`\nShipping: ${SE.pick.name} ~${money(SE.pick.est)} (${SE.boxes} box${SE.boxes>1?'es':''}), billed at the actual label cost`:''}`))return;
   S.busy=true;render();
   const row={lines,note}; if(SE&&SE.pick) row.ship_service=SE.pick.code;
-  const {data,error}=await sb.from('orders').insert(row).select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service').single();
+  const {data,error}=await sb.from('orders').insert(row).select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service,placed_by').single();
   S.busy=false;
   if(error){toast(error.message||'Could not send the order',true);render();load();return}
   S.qty={};S.note='';saveCart();S.orders=[data,...S.orders].slice(0,8);
@@ -205,8 +205,8 @@ function screen(){
   ${pec.length?'<div class="grp">Pretzels</div>':''}<div class="flv">${pretz.map(row).join('')}</div>
   ${pec.length?`<div class="grp">Candied pecans <span style="text-transform:none;letter-spacing:0;font-weight:500">— 6oz bags in 3s</span></div><div class="flv">${pec.map(row).join('')}</div>`:''}
   <div class="card mt"><label class="field">Note for Mama Hen (optional)<input type="text" id="note" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value" onkeydown="if(event.key==='Enter')this.blur()"></label></div>
-  <div class="card mt"><div class="row"><h2>Your recent orders</h2><span class="spacer"></span><button class="btn ghost" onclick="load()">Refresh</button></div>
-   ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</span><span>· ${o.bags} bags · ${money(o.total)}${o.ship_est!=null?' + ~'+money(o.ship_est)+(o.ship_service==='usps_ground_advantage'?' USPS':o.ship_service==='ups_ground'?' UPS':'')+' shipping':''}</span><span class="spacer"></span>${stPill(o.status)}
+  <div class="card mt"><div class="row"><h2>Your store’s recent orders</h2><span class="spacer"></span><button class="btn ghost" onclick="load()">Refresh</button></div>
+   ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${o.placed_by?` <span class="small">by ${o.placed_by===S.session.user.email?'you':esc(o.placed_by)}</span>`:''}</span><span>· ${o.bags} bags · ${money(o.total)}${o.ship_est!=null?' + ~'+money(o.ship_est)+(o.ship_service==='usps_ground_advantage'?' USPS':o.ship_service==='ups_ground'?' UPS':'')+' shipping':''}</span><span class="spacer"></span>${stPill(o.status)}
      <div class="det">${(o.lines||[]).map(l=>`${esc(byPid[l.pid]?byPid[l.pid].name:l.pid)} ${byPid[l.pid]?sizeLabel(byPid[l.pid],l.s):''} ×${l.q}`).join(' · ')}${o.note?' · Note: '+esc(o.note):''}</div></div>`).join('')
    :'<div class="small mt">No orders yet.</div>'}
    <div class="small mt">Sent = Mama Hen hasn’t opened it yet · Received = on the list · Delivered = dropped off</div></div>`;

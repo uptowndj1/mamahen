@@ -123,7 +123,8 @@ footer h3{color:#fff;font-size:17px;margin-bottom:6px}
  footer .in{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 }
-@media (max-width:420px){.brand b{font-size:17px}.brand span{display:none}.c2,.c3,.c4{grid-column:span 6}}
+@media (max-width:860px){header .in{gap:8px;padding:8px 12px}.brand span{display:none}.brand img{width:44px;height:44px;flex-basis:44px}.brand b{font-size:18px;white-space:normal;line-height:1.1}}
+@media (max-width:420px){.brand b{font-size:15px}.cartbtn .w{display:none}.cartbtn{padding:7px 10px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:44px 1fr auto;}.lines .ln>div:last-child{grid-column:2/4;text-align:left}}
 </style>
 </head>
 <body>
@@ -132,7 +133,7 @@ footer h3{color:#fff;font-size:17px;margin-bottom:6px}
  <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s Southern Pantry</b><span>Seasoned pretzels · Simpsonville, SC</span></div></a>
  <button class="menubtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button>
  <nav id="nav"><a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/party">Party Packs</a><a href="#/where">Where to Buy</a><a href="#/contact">Contact</a></nav>
- <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart">🛒 Cart <span class="n" id="cartN">0</span></button>
+ <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart">🛒<span class="w"> Cart</span> <span class="n" id="cartN">0</span></button>
 </div></header>
 <main id="main"><div class="card">Loading…</div></main>
 <footer><div class="in">

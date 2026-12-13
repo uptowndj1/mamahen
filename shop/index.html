@@ -33,6 +33,9 @@ header::after{content:"";display:block;height:10px;background:var(--ging);backgr
 .brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
 .brand img{width:112px;height:112px;border-radius:50%;flex:0 0 112px;object-fit:cover;border:3px solid var(--red);transition:width .25s,height .25s,flex-basis .25s}
 body.tuck .brand img{width:60px;height:60px;flex-basis:60px}
+body.lookb .brand img{width:60px;height:60px;flex-basis:60px}body.lookb .brand b{font-size:26px}body.lookb .brand span{font-size:20px}
+.scene{margin:-26px calc(50% - 50vw) 0;background:#f2e3c9;display:flex;justify-content:center}.scene img{width:100%;max-width:1500px;max-height:560px;object-fit:cover;object-position:center 45%}
+body.lookb .hero{margin-top:0}
 .brand b{font:400 38px/1 "Alfa Slab One",serif;display:block;white-space:nowrap;transition:font-size .25s}
 body.tuck .brand b{font-size:26px}
 .brand span{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1;color:var(--ink);display:block;margin-top:4px}
@@ -245,7 +248,7 @@ window.addEventListener('hashchange',route);
 
 function home(){
   const fav=['honey-mustard','ranch-and-garlic','spicy-honey-mustard','churro'].map(item).filter(Boolean);
-  return `<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
+  return `${LOOKB?`<div class="scene"><img src="${IMG}newlogo.jpg" alt="Mama Hen's Southern Pantry logo on a kitchen shelf with a sack of pretzels"></div>`:''}<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
    <h1>Pretzels seasoned by hand, made fresh for every order.</h1>
    <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
    <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
@@ -407,6 +410,7 @@ function terms(){return `<div class="card" style="max-width:800px;margin:0 auto"
  <h3>Cottage food</h3><p>Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations.</p>
  <h3>Prices</h3><p>Prices are in US dollars.</p></div>`}
 
+const LOOKB=/[?&]look=b/.test(location.search);if(LOOKB)document.body.classList.add('lookb');
 addEventListener('scroll',()=>document.body.classList.toggle('tuck',scrollY>60),{passive:true});
 cartN();route();loadMenu();
 </script>

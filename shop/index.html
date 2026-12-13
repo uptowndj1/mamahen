@@ -56,7 +56,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .banner{border-radius:6px;padding:11px 14px;font-size:15px}
 .banner.red{background:var(--red-2);color:var(--red-d)}.banner.green{background:var(--pickle-2);color:var(--pickle)}.banner.gold{background:var(--butter-2);color:#6d5010}
 /* home */
-.hero{background:var(--red);color:#fff;margin:-26px -18px 0;padding:46px 18px 54px;position:relative}
+.hero{background:var(--red);color:#fff;margin:-26px calc(50% - 50vw) 0;padding:52px 18px 60px;position:relative}
 .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
 .hero p{font-size:18.5px;max-width:34em;color:#fbe9e6}
@@ -73,13 +73,13 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
 .sechead a{font-weight:700}
 .story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:50px}
-.recipe{background:#fff;border:1px solid #d9cfc2;box-shadow:0 10px 24px rgba(60,40,10,.12);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg);
- background-image:linear-gradient(transparent 39px,#dfe7f1 39px,#dfe7f1 40px);background-size:100% 40px;background-position:0 70px;line-height:40px}
+.recipe{background:#fff;border:1px solid #d9cfc2;box-shadow:0 10px 24px rgba(60,40,10,.12);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg)}
+.recipe .ruled{line-height:36px;background-image:linear-gradient(transparent 34px,#d6e1ee 34px,#d6e1ee 35px,transparent 35px);background-size:100% 36px}
 .recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
 .recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
-.recipe p{margin:0 0 0;font-size:16.5px}
+.recipe p{margin:0;font-size:16.5px}
 .recipe .sig{font-family:"Homemade Apple",cursive;color:var(--red);font-size:17px;margin-top:6px}
-.spread img{border:10px solid #fff;box-shadow:0 10px 24px rgba(60,40,10,.15);transform:rotate(1.4deg)}
+.spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 24px rgba(60,40,10,.15);transform:rotate(1.4deg)}
 .spread p{margin:20px 4px 0;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}
@@ -163,7 +163,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 <body>
 <div class="strip" id="strip">FREE SHIPPING ON ORDERS OF $95 OR MORE</div>
 <header><div class="in">
- <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s</b><span>Southern Pantry, Simpsonville SC</span></div></a>
+ <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s</b><span>Southern Pantry</span></div></a>
  <button class="menubtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button>
  <nav id="nav"><a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/party">Party Packs</a><a href="#/where">Where to Buy</a><a href="#/contact">Contact</a></nav>
  <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart"><span class="w">Cart</span> <span class="n" id="cartN">0</span></button>
@@ -246,7 +246,7 @@ function home(){
    <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
    <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
    <figure class="snap" style="margin:0"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>
-  <div class="gingham" style="margin:0 -18px"></div>
+  <div class="gingham" style="margin:0 calc(50% - 50vw)"></div>
   <section class="promise">
    <div><h3>Made when you order</h3><p>Nothing waits on a warehouse shelf. Your bags are seasoned and sealed after you check out.</p></div>
    <div><h3>Shipped anywhere</h3><p>Free shipping when you spend ${money0(S.menu.free_ship_min)} or more${S.menu.pickup?`, or pick up free in ${esc(S.menu.pickup)}`:''}.</p></div>
@@ -254,10 +254,10 @@ function home(){
   </section>
   ${fav.length?`<div class="sechead"><h2>The ones people reorder</h2><a href="#/shop">See all ${S.menu.items.length} flavors</a></div><div class="grid">${fav.map(i=>pcard(i,'all')).join('')}</div>`:''}
   <section class="story">
-   <div class="recipe"><h2>Who is Mama Hen?</h2>
+   <div class="recipe"><h2>Who is Mama Hen?</h2><div class="ruled">
     <p>Every batch starts with a sprinkle of love and a nod to family tradition. Mama Hen’s is named for my late grandmother, Adelle Hendrix, who her grandkids called Mama Hen. Her warmth and down-home spirit go into every crunchy twist.</p>
     <p>Share a bag at a tailgate, pair one with your favorite craft beer, or sneak a handful at midnight. One handful and you’ll understand why Mama Hen would be proud.</p>
-    <div class="sig">Made with care, shared with love</div></div>
+    <div class="sig">Made with care, shared with love</div></div></div>
    <div class="spread"><img src="${IMG}spread.png" alt="Mama Hen's party 6-packs spread on a table">
     <p>Party packs make great gifts. Or keep a few 8oz bags to yourself, but fair warning: people tend to wish they’d gone big with the 24oz.</p></div>
   </section>`}

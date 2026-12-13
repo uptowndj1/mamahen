@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
 <link rel="icon" href="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Homemade+Apple&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--red:#a12b23;--red-d:#82211b;--ink:#2a2622;--muted:#6b625a;--paper:#ffffff;--wash:#faf6f0;--line:#e7dfd4;--butter:#e9b949;--butter-2:#fdf3d8;--pickle:#4e6b33;--pickle-2:#e7eedf;--kraft:#c39a6b;--red-2:#f7e1de;
 --ging:repeating-linear-gradient(90deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(0deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px)}
@@ -23,7 +23,7 @@ button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--butter);outline-offset:2px}
-.hand{font-family:"Homemade Apple",cursive;font-weight:400;letter-spacing:0}
+.hand{font-family:"Caveat",cursive;font-weight:400;letter-spacing:0}
 .gingham{height:14px;background:var(--ging);background-color:#fff}
 .strip{background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:7px 12px}
 .strip.test{background:#2f5578}
@@ -33,7 +33,7 @@ header::after{content:"";display:block;height:10px;background:var(--ging);backgr
 .brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
 .brand img{width:58px;height:58px;border-radius:50%;flex:0 0 58px;object-fit:cover;border:2px solid var(--red)}
 .brand b{font:400 25px/1 "Alfa Slab One",serif;display:block;white-space:nowrap}
-.brand span{font-family:"Homemade Apple",cursive;font-size:13px;color:var(--ink);display:block;margin-top:4px}
+.brand span{font-family:"Caveat",cursive;font-weight:700;font-size:19px;line-height:1;color:var(--ink);display:block;margin-top:4px}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 11px;border-bottom:3px solid transparent}
 nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
@@ -60,12 +60,12 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
 .hero p{font-size:18.5px;max-width:34em;color:#fbe9e6}
-.hero .hand{color:var(--butter);font-size:19px;display:block;margin-bottom:16px}
+.hero .hand{color:var(--butter);font-size:30px;font-weight:700;line-height:1.1;display:block;margin-bottom:14px}
 .hero .btn.pri{background:#fff;color:var(--red);border-color:#fff}.hero .btn.pri:hover{background:var(--butter-2)}
 .hero .btn{background:transparent;color:#fff;border-color:#fff}.hero .btn:hover{background:rgba(255,255,255,.12)}
 .snap{background:#fff;padding:12px 12px 46px;transform:rotate(2.2deg);box-shadow:0 14px 30px rgba(40,10,5,.35);position:relative;max-width:520px;justify-self:center}
 .snap::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,185,73,.85)}
-.snap figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:"Homemade Apple",cursive;color:var(--ink);font-size:15px}
+.snap figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:"Caveat",cursive;font-weight:700;color:var(--ink);font-size:24px}
 .hero + .gingham{margin:0 -18px}
 .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 10px}
 .promise h3{color:var(--red);margin-bottom:6px}
@@ -78,7 +78,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
 .recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
 .recipe p{margin:0;font-size:16.5px}
-.recipe .sig{font-family:"Homemade Apple",cursive;color:var(--red);font-size:17px;margin-top:6px}
+.recipe .sig{font-family:"Caveat",cursive;font-weight:700;color:var(--red);font-size:28px;margin-top:6px}
 .spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 24px rgba(60,40,10,.15);transform:rotate(1.4deg)}
 .spread p{margin:20px 4px 0;color:var(--muted)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -242,7 +242,7 @@ window.addEventListener('hashchange',route);
 function home(){
   const fav=['honey-mustard','ranch-and-garlic','spicy-honey-mustard','churro'].map(item).filter(Boolean);
   return `<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
-   <h1>Pretzels seasoned by hand, the day you order them.</h1>
+   <h1>Pretzels seasoned by hand, made fresh for every order.</h1>
    <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
    <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
    <figure class="snap" style="margin:0"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>

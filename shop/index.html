@@ -33,9 +33,6 @@ header::after{content:"";display:block;height:10px;background:var(--ging);backgr
 .brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
 .brand img{width:112px;height:112px;border-radius:50%;flex:0 0 112px;object-fit:cover;border:3px solid var(--red);transition:width .25s,height .25s,flex-basis .25s}
 body.tuck .brand img{width:60px;height:60px;flex-basis:60px}
-body.lookb .brand img{width:60px;height:60px;flex-basis:60px}body.lookb .brand b{font-size:26px}body.lookb .brand span{font-size:20px}
-.scene{margin:-26px calc(50% - 50vw) 0;background:#ead7b8;display:flex;justify-content:center}.scene img{width:100%;max-width:1000px;height:auto}
-body.lookb .hero{margin-top:0}
 .brand b{font:400 38px/1 "Alfa Slab One",serif;display:block;white-space:nowrap;transition:font-size .25s}
 body.tuck .brand b{font-size:26px}
 .brand span{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1;color:var(--ink);display:block;margin-top:4px}
@@ -410,7 +407,6 @@ function terms(){return `<div class="card" style="max-width:800px;margin:0 auto"
  <h3>Cottage food</h3><p>Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations.</p>
  <h3>Prices</h3><p>Prices are in US dollars.</p></div>`}
 
-const LOOKB=/[?&]look=b/.test(location.search);if(LOOKB)document.body.classList.add('lookb');
 addEventListener('scroll',()=>document.body.classList.toggle('tuck',scrollY>60),{passive:true});
 cartN();route();loadMenu();
 </script>

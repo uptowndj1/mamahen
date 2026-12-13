@@ -75,16 +75,29 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .promise p{margin:0;color:var(--muted)}
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
 .sechead a{font-weight:700}
-.story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:50px}
-.recipe{background:#fff;border:1px solid #d9cfc2;box-shadow:0 10px 24px rgba(60,40,10,.12);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg)}
+.storyband{margin:56px calc(50% - 50vw) -60px;background:#dcc29b;padding:56px 18px 64px;background-image:radial-gradient(rgba(120,80,30,.10) 1px,transparent 1.2px);background-size:7px 7px}
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;max-width:1180px;margin:0 auto}
+.recipe{background:#fff;border:1px solid #c9b08a;box-shadow:0 16px 34px rgba(70,40,10,.28);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg)}
 @media (max-width:900px){.badge{width:120px;height:120px;left:-8px;top:-50px;border-width:4px}.snap{margin-top:40px!important}}
+.reviews{margin:46px calc(50% - 50vw) 0;background:var(--butter-2);border-top:3px solid var(--butter);border-bottom:3px solid var(--butter);padding:38px 18px}
+.reviews .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
+.stars{color:var(--butter);font-size:40px;letter-spacing:4px;line-height:1;-webkit-text-stroke:1px #b8892a}
+.reviews h2{margin:10px 0 8px}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.quote{background:#fff;border-radius:6px;padding:18px 20px;border-left:6px solid var(--red);margin:0}
+.quote p{font:400 22px/1.25 "Alfa Slab One",serif;margin:0 0 10px;color:var(--ink)}
+.quote cite{font-style:normal;color:var(--muted);font-size:14px}
+.revbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:14px 22px;font-weight:800;font-size:17px;text-decoration:none;display:inline-flex;gap:10px;align-items:center;margin-top:16px}
+.revbtn:hover{background:var(--red-d)}
+.revbtn .g{background:#fff;color:#4285f4;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font:800 16px Arial,sans-serif}
+@media (max-width:900px){.reviews .in,.quotes{grid-template-columns:1fr}}
 .recipe .ruled{line-height:36px;background-image:linear-gradient(transparent 34px,#d6e1ee 34px,#d6e1ee 35px,transparent 35px);background-size:100% 36px}
 .recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
 .recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
 .recipe p{margin:0;font-size:16.5px}
 .recipe .sig{font-family:"Caveat",cursive;font-weight:700;color:var(--red);font-size:28px;margin-top:6px}
-.spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 10px 24px rgba(60,40,10,.15);transform:rotate(1.4deg)}
-.spread p{margin:20px 4px 0;color:var(--muted)}
+.spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 16px 34px rgba(70,40,10,.28);transform:rotate(1.4deg)}
+.spread p{margin:20px 4px 0;color:#4a3a28;font-weight:600}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}
 /* shop */
@@ -175,7 +188,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 <main id="main"><div class="card">Loading…</div></main>
 <footer><div class="in">
  <div><h3>Mama Hen’s Southern Pantry</h3>Hand-seasoned pretzels and candied pecans, made fresh to order in Simpsonville, South Carolina.<br><a href="tel:8649013714">864-901-3714</a> or <a href="#/contact">send us a message</a></div>
- <div><h3>Say hello</h3><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Leave a Google review</a></div>
+ <div><h3>Say hello</h3><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">★ Leave a Google review</a></div>
  <div><h3>The fine print</h3><a href="#/where">Where to buy</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/terms">Terms and conditions</a></div>
 </div>
 <div class="legal">Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations. But made with love. © <span id="yr"></span> Mama Hen’s Southern Pantry.</div></footer>
@@ -225,6 +238,7 @@ function route(){
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')===h||(a.getAttribute('href')==='#/shop'&&h.startsWith('#/shop')&&h!=='#/shop/party')));
   $('nav').classList.remove('open');
   let html='';
+  if(path==='/review'){location.replace(REVIEW);return}
   if(path.startsWith('/thanks'))html=thanks(P);
   else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the pantry…</div>';
   else if(path==='/'||path==='')html=home();
@@ -253,19 +267,27 @@ function home(){
   <div class="gingham" style="margin:0 calc(50% - 50vw)"></div>
   <section class="promise">
    <div><h3>Made when you order</h3><p>Nothing waits on a warehouse shelf. Your bags are seasoned and sealed after you check out.</p></div>
-   <div><h3>Shipped anywhere</h3><p>Free shipping when you spend ${money0(S.menu.free_ship_min)} or more${S.menu.pickup?`, or pick up free in ${esc(S.menu.pickup)}`:''}.</p></div>
-   <div><h3>Five stars on Google</h3><p>78 reviews and counting. <a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Add yours</a>.</p></div>
+   <div><h3>Shipped anywhere</h3><p>Free shipping on any order of ${money0(S.menu.free_ship_min)} or more, anywhere in the country.</p></div>
+   <div><h3>Free local pickup</h3><p>${S.menu.pickup?`Live near ${esc(S.menu.pickup)}? Choose pickup at checkout and skip shipping altogether.`:'Grab a bag at one of the shops on our <a href="#/where">where to buy</a> page.'}</p></div>
   </section>
+  ${revBand()}
   ${fav.length?`<div class="sechead"><h2>The ones people reorder</h2><a href="#/shop">See all ${S.menu.items.length} flavors</a></div><div class="grid">${fav.map(i=>pcard(i,'all')).join('')}</div>`:''}
-  <section class="story">
+  <div class="storyband"><section class="story">
    <div class="recipe"><h2>Who is Mama Hen?</h2><div class="ruled">
     <p>Every batch starts with a sprinkle of love and a nod to family tradition. Mama Hen’s is named for my late grandmother, Adelle Hendrix, who her grandkids called Mama Hen. Her warmth and down-home spirit go into every crunchy twist.</p>
     <p>Share a bag at a tailgate, pair one with your favorite craft beer, or sneak a handful at midnight. One handful and you’ll understand why Mama Hen would be proud.</p>
     <div class="sig">Made with care, shared with love</div></div></div>
    <div class="spread"><img src="${IMG}spread.png" alt="Mama Hen's party 6-packs spread on a table">
     <p>Party packs make great gifts. Or keep a few 8oz bags to yourself, but fair warning: people tend to wish they’d gone big with the 24oz.</p></div>
-  </section>`}
+  </section></div>`}
 
+const REVIEW='https://g.page/r/CWeRXuH4FWPnEB0/review';
+function revBand(){return `<section class="reviews"><div class="in"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+  <h2>Hooked on a flavor? Tell the world.</h2>
+  <p>We’re a one-person, hand-made shop, and every Google review helps a neighbor find us. It takes about 30 seconds: tap the stars and say which flavor got you.</p>
+  <a class="revbtn" href="${REVIEW}" target="_blank" rel="noopener"><span class="g">G</span>Leave a Google review</a></div>
+  <div class="quotes"><blockquote class="quote"><p>“Best pretzels I’ve ever had!!!!!!”</p><cite>Sean Smith, on Google</cite></blockquote>
+  <blockquote class="quote"><p>“Love them!!”</p><cite>Azaria Foster, on Google</cite></blockquote></div></div></section>`}
 function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const hot=(i.cat||'').split(',').includes('spicy');
   const sz=c==='party'?'Six 4oz bags':Object.keys(i.sizes).map(k=>({'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'bag','pecanJar':'jar'}[k])).join(', ');
   return `<button class="p" onclick="openProduct('${i.pid}'${c==='party'?",'6pk'":''})" aria-label="${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}</div>
@@ -369,7 +391,7 @@ function thanks(P){const id=P.get('o'),s=P.get('s');if(!id||!s)return home();
      <p>Every bag is seasoned and bagged by hand, so please allow <b>3–5 days</b>${o.method==='pickup'?'. We’ll email you when it’s ready to pick up.':' before it ships. We’ll email you when it’s being made and again with tracking when it ships.'}</p>
      <div class="lines">${(o.lines||[]).map(l=>`<div class="ln" style="grid-template-columns:1fr auto"><div>${l.qty} × <b>${esc(l.name)}</b> <span class="muted small">${esc(l.label||LBL[l.item])}</span></div><div>${money(l.qty*l.price)}</div></div>`).join('')}</div>
      <div class="sum mt"><span>Subtotal</span><b>${money(o.subtotal)}</b><span>${o.method==='pickup'?'Pickup':esc(o.ship_label||'Shipping')}</span><b>${o.ship_paid?money(o.ship_paid):'Free'}</b>${+o.discount?`<span>Discount</span><b>−${money(o.discount)}</b>`:''}<span class="t">Total paid</span><span class="t">${money(o.total)}</span></div>
-     <div class="row mt"><a class="btn pri" href="#/shop">Keep shopping</a><a class="btn" href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Leave us a Google review</a></div>`},0);
+     <div class="banner gold mt"><b>Once you’ve tried them,</b> a quick Google review would mean the world to this little shop. Just tap the stars and name your favorite flavor.</div><div class="row mt"><a class="revbtn" style="margin-top:0" href="${REVIEW}" target="_blank" rel="noopener"><span class="g">G</span>Leave a Google review</a><a class="btn" href="#/shop">Keep shopping</a></div>`},0);
   return `<div class="card" style="max-width:640px;margin:10px auto" id="thx"><span class="spin"></span> Checking your order…</div>`}
 
 /* ---------- info pages ---------- */

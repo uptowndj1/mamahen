@@ -31,7 +31,7 @@ header{background:#fff;position:sticky;top:0;z-index:20}
 header .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
 header::after{content:"";display:block;height:10px;background:var(--ging);background-color:#fff}
 .brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
-.brand img{width:58px;height:58px;border-radius:50%;flex:0 0 58px;object-fit:cover;border:2px solid var(--red)}
+.brand img{width:66px;height:66px;border-radius:50%;flex:0 0 66px;object-fit:cover;border:2px solid var(--red)}
 .brand b{font:400 25px/1 "Alfa Slab One",serif;display:block;white-space:nowrap}
 .brand span{font-family:"Caveat",cursive;font-weight:700;font-size:19px;line-height:1;color:var(--ink);display:block;margin-top:4px}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
@@ -65,6 +65,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .hero .btn{background:transparent;color:#fff;border-color:#fff}.hero .btn:hover{background:rgba(255,255,255,.12)}
 .snap{background:#fff;padding:12px 12px 46px;transform:rotate(2.2deg);box-shadow:0 14px 30px rgba(40,10,5,.35);position:relative;max-width:520px;justify-self:center}
 .snap::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,185,73,.85)}
+.badge{position:absolute;z-index:2;left:-70px;top:-60px;width:190px;height:190px;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 26px rgba(40,10,5,.4);transform:rotate(-9deg);object-fit:cover;background:#fff}
 .snap figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:"Caveat",cursive;font-weight:700;color:var(--ink);font-size:24px}
 .hero + .gingham{margin:0 -18px}
 .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 10px}
@@ -74,6 +75,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .sechead a{font-weight:700}
 .story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:50px}
 .recipe{background:#fff;border:1px solid #d9cfc2;box-shadow:0 10px 24px rgba(60,40,10,.12);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg)}
+@media (max-width:900px){.badge{width:120px;height:120px;left:-8px;top:-50px;border-width:4px}.snap{margin-top:40px!important}}
 .recipe .ruled{line-height:36px;background-image:linear-gradient(transparent 34px,#d6e1ee 34px,#d6e1ee 35px,transparent 35px);background-size:100% 36px}
 .recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
 .recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
@@ -245,7 +247,7 @@ function home(){
    <h1>Pretzels seasoned by hand, made fresh for every order.</h1>
    <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
    <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
-   <figure class="snap" style="margin:0"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>
+   <figure class="snap" style="margin:0"><img class="badge" src="${IMG}logo.jpg" alt="Mama Hen's Southern Pantry logo"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>
   <div class="gingham" style="margin:0 calc(50% - 50vw)"></div>
   <section class="promise">
    <div><h3>Made when you order</h3><p>Nothing waits on a warehouse shelf. Your bags are seasoned and sealed after you check out.</p></div>

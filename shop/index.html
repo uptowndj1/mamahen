@@ -10,138 +10,171 @@
 <meta property="og:image" content="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
 <link rel="icon" href="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Homemade+Apple&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2418;--muted:#6f6352;--line:#e6dccb;--green:#2f5d46;--green-d:#24493a;--green-2:#e3eee6;--mustard:#c8932b;--mustard-2:#fbf0d9;--red:#b4442f;--red-2:#f8e3de;--r:14px;--sh:0 1px 2px rgba(60,40,10,.06),0 6px 18px rgba(60,40,10,.06)}
+:root{--red:#a12b23;--red-d:#82211b;--ink:#2a2622;--muted:#6b625a;--paper:#ffffff;--wash:#faf6f0;--line:#e7dfd4;--butter:#e9b949;--butter-2:#fdf3d8;--pickle:#4e6b33;--pickle-2:#e7eedf;--kraft:#c39a6b;--red-2:#f7e1de;
+--ging:repeating-linear-gradient(90deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(0deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em;line-height:1.15}
-a{color:var(--green)}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;margin:0;line-height:1.08;letter-spacing:.005em}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px}
+a{color:var(--red)}
 button{font:inherit;cursor:pointer}
 input,select,textarea{font:inherit;color:inherit}
 img{max-width:100%;display:block}
-.strip{background:var(--mustard);color:#2b2418;text-align:center;font-weight:700;font-size:13px;letter-spacing:.05em;padding:6px 10px}
-.strip.test{background:#3a6280;color:#fff;letter-spacing:0;font-weight:600}
-header{background:var(--green);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-header .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0;overflow:hidden}
-.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px #fbf0d9;flex:0 0 52px;object-fit:cover}
-.brand b{font:700 20px Fraunces,serif;display:block;white-space:nowrap}
-.brand span{font-size:12px;color:#d7e6dc;display:block}
-nav{display:flex;gap:4px;margin-left:auto;align-items:center}
-nav a{color:#f3efe4;text-decoration:none;font-weight:600;font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
-nav a:hover,nav a.on{background:rgba(255,255,255,.12)}
-.cartbtn{background:#fbf0d9;color:var(--ink);border:0;border-radius:99px;padding:8px 14px;font-weight:700;display:flex;gap:6px;align-items:center;white-space:nowrap}
-.cartbtn .n{background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px}
-.menubtn{display:none;background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:6px 10px}
-main{max-width:1180px;margin:0 auto;padding:18px 16px 50px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
-.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 18px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
-.btn.pri:hover{background:var(--green-d)}
-.btn.big{padding:13px 22px;font-size:17px}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.hand{font-family:"Homemade Apple",cursive;font-weight:400;letter-spacing:0}
+.gingham{height:14px;background:var(--ging);background-color:#fff}
+.strip{background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:7px 12px}
+.strip.test{background:#2f5578}
+header{background:#fff;position:sticky;top:0;z-index:20}
+header .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
+header::after{content:"";display:block;height:10px;background:var(--ging);background-color:#fff}
+.brand{display:flex;align-items:center;gap:12px;color:var(--red);text-decoration:none;min-width:0;overflow:hidden}
+.brand img{width:58px;height:58px;border-radius:50%;flex:0 0 58px;object-fit:cover;border:2px solid var(--red)}
+.brand b{font:400 25px/1 "Alfa Slab One",serif;display:block;white-space:nowrap}
+.brand span{font-family:"Homemade Apple",cursive;font-size:13px;color:var(--ink);display:block;margin-top:4px}
+nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 11px;border-bottom:3px solid transparent}
+nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
+.cartbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:9px 15px;font-weight:700;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.cartbtn:hover{background:var(--red-d)}
+.cartbtn .n{background:#fff;color:var(--red);border-radius:99px;font-size:12.5px;padding:0 8px;font-weight:800}
+.menubtn{display:none;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:18px}
+main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:10px 18px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--wash)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn.pri:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn.big{padding:13px 24px;font-size:17px}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.ghost{background:transparent;border-color:transparent;color:var(--green)}
-.muted{color:var(--muted)}.small{font-size:14px}.tiny{font-size:12.5px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--red);text-decoration:underline;padding-left:4px;padding-right:4px}
+.muted{color:var(--muted)}.small{font-size:14.5px}.tiny{font-size:13px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
-.banner{border-radius:10px;padding:10px 14px;font-size:14px}
-.banner.red{background:var(--red-2);color:var(--red)}.banner.green{background:var(--green-2);color:var(--green)}.banner.gold{background:var(--mustard-2);color:#7a5414}
+.banner{border-radius:6px;padding:11px 14px;font-size:15px}
+.banner.red{background:var(--red-2);color:var(--red-d)}.banner.green{background:var(--pickle-2);color:var(--pickle)}.banner.gold{background:var(--butter-2);color:#6d5010}
 /* home */
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center}
-.hero h1{font-size:clamp(30px,4.4vw,48px)}
-.hero p{font-size:17px}
-.hero img{border-radius:var(--r);box-shadow:var(--sh);width:100%}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feat{display:flex;gap:10px;align-items:flex-start}
-.feat .i{font-size:26px;line-height:1}
-.eyebrow{font:700 12.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--mustard)}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px}
+.hero{background:var(--red);color:#fff;margin:-26px -18px 0;padding:46px 18px 54px;position:relative}
+.hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
+.hero p{font-size:18.5px;max-width:34em;color:#fbe9e6}
+.hero .hand{color:var(--butter);font-size:19px;display:block;margin-bottom:16px}
+.hero .btn.pri{background:#fff;color:var(--red);border-color:#fff}.hero .btn.pri:hover{background:var(--butter-2)}
+.hero .btn{background:transparent;color:#fff;border-color:#fff}.hero .btn:hover{background:rgba(255,255,255,.12)}
+.snap{background:#fff;padding:12px 12px 46px;transform:rotate(2.2deg);box-shadow:0 14px 30px rgba(40,10,5,.35);position:relative;max-width:520px;justify-self:center}
+.snap::before{content:"";position:absolute;top:-14px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(233,185,73,.85)}
+.snap figcaption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:"Homemade Apple",cursive;color:var(--ink);font-size:15px}
+.hero + .gingham{margin:0 -18px}
+.promise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 10px}
+.promise h3{color:var(--red);margin-bottom:6px}
+.promise p{margin:0;color:var(--muted)}
+.sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
+.sechead a{font-weight:700}
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:center;margin-top:50px}
+.recipe{background:#fff;border:1px solid #d9cfc2;box-shadow:0 10px 24px rgba(60,40,10,.12);padding:28px 30px 26px 64px;position:relative;transform:rotate(-.8deg);
+ background-image:linear-gradient(transparent 39px,#dfe7f1 39px,#dfe7f1 40px);background-size:100% 40px;background-position:0 70px;line-height:40px}
+.recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
+.recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
+.recipe p{margin:0 0 0;font-size:16.5px}
+.recipe .sig{font-family:"Homemade Apple",cursive;color:var(--red);font-size:17px;margin-top:6px}
+.spread img{border:10px solid #fff;box-shadow:0 10px 24px rgba(60,40,10,.15);transform:rotate(1.4deg)}
+.spread p{margin:20px 4px 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}
 /* shop */
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
-.chip{text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px;color:var(--ink)}
-.chip.on{background:var(--green);border-color:var(--green);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .12s}
-.p:hover{transform:translateY(-2px)}
-.p .im{aspect-ratio:1;background:#efe7d8;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.p .im img{width:100%;height:100%;object-fit:cover}
-.p .im .ph{font:700 22px Fraunces,serif;color:var(--muted);text-align:center;padding:12px}
-.p .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.p .nm{font-weight:700;line-height:1.25}
-.p .pr{font-size:14px;color:var(--muted)}
-.tag{display:inline-block;background:var(--red);color:#fff;border-radius:99px;font-size:11.5px;font-weight:700;padding:2px 8px}
-.tag.out{background:#8a8070}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 24px;border-bottom:3px solid var(--red);padding-left:4px}
+.chip{text-decoration:none;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 15px 6px;font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:0}
+.chip:hover{background:var(--butter-2)}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px 22px}
+.p{display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit}
+.p .im{aspect-ratio:1;background:var(--wash);overflow:hidden;border-radius:4px;position:relative}
+.p .im img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.p:hover .im img{transform:scale(1.04)}
+.p .im .ph{height:100%;display:flex;align-items:center;justify-content:center;font:400 22px "Alfa Slab One",serif;color:var(--red);text-align:center;padding:12px}
+.p .b{padding:12px 2px 0;display:flex;gap:10px;align-items:flex-start}
+.p .nm{font:400 19px/1.15 "Alfa Slab One",serif;flex:1}
+.ptag{flex:0 0 auto;background:var(--kraft);color:#fff;font-weight:800;font-size:14px;padding:4px 10px 4px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);white-space:nowrap}
+.p .sub{font-size:13.5px;color:var(--muted);padding:2px 2px 0}
+.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:3px;font-size:12px;font-weight:800;padding:2px 7px}
+.tag.out{background:var(--ink);color:#fff}
+.p .im .tag{position:absolute;top:10px;left:10px}
+.hot{color:var(--red);font-weight:700}
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(30,20,5,.5);z-index:40;display:flex;align-items:center;justify-content:center;padding:14px}
-.modal .box{background:var(--card);border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.modal .box .im{background:#efe7d8}
+.modal{position:fixed;inset:0;background:rgba(42,38,34,.6);z-index:40;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal .box{background:#fff;border-radius:8px;max-width:800px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 24px 60px rgba(0,0,0,.35);border-top:10px solid var(--red)}
+.modal .box .im{background:var(--wash)}
 .modal .box .im img{width:100%;height:100%;object-fit:cover}
-.modal .box .b{padding:20px;display:flex;flex-direction:column;gap:12px}
-.x{position:absolute;right:10px;top:8px;background:#fff;border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:18px}
+.modal .box .b{padding:24px;display:flex;flex-direction:column;gap:14px}
+.x{position:absolute;right:10px;top:8px;background:#fff;border:2px solid var(--ink);border-radius:99px;width:36px;height:36px;font-size:18px;line-height:1}
 .sizes{display:flex;gap:8px;flex-wrap:wrap}
-.sz{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;text-align:left;min-width:110px}
+.sz{border:2px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;text-align:left;min-width:118px}
 .sz b{display:block}
-.sz.on{border-color:var(--green);background:var(--green-2)}
+.sz.on{border-color:var(--red);background:var(--red-2)}
 .sz:disabled{opacity:.45;cursor:default}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
-.qty button{border:0;background:#f3ede2;width:36px;height:38px;font-size:18px;font-weight:700}
-.qty input{width:46px;border:0;text-align:center;height:38px;font-size:16px;font-weight:600}
-/* cart */
-.lines .ln{display:grid;grid-template-columns:56px 1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #efe7d8}
-.lines .ln img,.lines .ln .ph{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#efe7d8}
-.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
-.sum .t{font:700 20px Fraunces,serif}
-.progress{height:8px;background:#eee6d6;border-radius:99px;overflow:hidden;margin-top:6px}
-.progress div{height:100%;background:var(--mustard)}
-.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
-label.f{display:block;font-size:13.5px;font-weight:600;color:var(--muted)}
-label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;color:var(--ink)}
-.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.qty button{border:0;background:var(--wash);width:38px;height:40px;font-size:18px;font-weight:800;color:var(--ink)}
+.qty input{width:46px;border:0;text-align:center;height:40px;font-size:16px;font-weight:700}
+/* cart & checkout */
+.lines .ln{display:grid;grid-template-columns:60px 1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.lines .ln img,.lines .ln .ph{width:60px;height:60px;border-radius:4px;object-fit:cover;background:var(--wash)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15.5px}
+.sum .t{font:400 22px "Alfa Slab One",serif}
+.progress{height:10px;background:var(--wash);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.progress div{height:100%;background:var(--butter)}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+label.f{display:block;font-size:14px;font-weight:700;color:var(--ink)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:16px;color:var(--ink);font-weight:400}
+label.f input:focus,label.f textarea:focus{border-color:var(--red);outline:none}
+.fg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
-.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;width:100%;text-align:left}
-.opt.on{border-color:var(--green);background:var(--green-2)}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);background:#fff;border-radius:6px;padding:11px 14px;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.opt.on{border-color:var(--red);background:var(--red-2)}
 .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:0 0 18px}
-.opt.on .dot{border-color:var(--green);background:radial-gradient(var(--green) 45%,transparent 50%)}
-.stores{columns:3 260px;column-gap:18px}
-.store{break-inside:avoid;margin-bottom:12px;font-size:14px}
-.store b{display:block;font-size:15px}
-footer{background:#2b2418;color:#e9e1d1;margin-top:30px}
-footer .in{max-width:1180px;margin:0 auto;padding:24px 16px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;font-size:14px}
-footer a{color:#fbf0d9}
-footer h3{color:#fff;font-size:17px;margin-bottom:6px}
-.legal{font-size:12px;color:#b9ad97;max-width:1180px;margin:0 auto;padding:0 16px 20px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;font-size:15px;display:none;z-index:60;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.opt.on .dot{border-color:var(--red);background:radial-gradient(var(--red) 45%,transparent 50%)}
+.stores{columns:3 260px;column-gap:24px}
+.store{break-inside:avoid;margin-bottom:16px;font-size:15px}
+.store b{display:block;font:400 17px "Alfa Slab One",serif;color:var(--ink)}
+footer{background:var(--red);color:#fbe9e6;margin-top:50px}
+footer::before{content:"";display:block;height:14px;background:var(--ging);background-color:#fff}
+footer .in{max-width:1180px;margin:0 auto;padding:30px 18px 18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;font-size:15px}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:20px;margin-bottom:8px}
+.legal{font-size:13px;color:#f1cbc6;max-width:1180px;margin:0 auto;padding:0 18px 24px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;font-size:15px;display:none;z-index:60;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
 @keyframes s{to{transform:rotate(360deg)}}
-@media (max-width:860px){
- .hero,.two,.layout{grid-template-columns:1fr}.three{grid-template-columns:1fr}
- nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--green);flex-direction:column;align-items:stretch;padding:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:900px){
+ .hero .in,.story,.two,.layout{grid-template-columns:1fr}.promise{grid-template-columns:1fr;gap:18px}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:8px 14px;border-bottom:3px solid var(--red)}
  nav.open{display:flex}.menubtn{display:block;margin-left:auto}
- .modal .box{grid-template-columns:1fr}.modal .box .im{max-height:280px;overflow:hidden}
+ .modal .box{grid-template-columns:1fr}.modal .box .im{max-height:300px;overflow:hidden}
  footer .in{grid-template-columns:1fr}
- .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+ header .in{gap:10px;padding:8px 12px}.brand img{width:46px;height:46px;flex-basis:46px}.brand b{font-size:20px;white-space:normal}.brand span{display:none}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}.p .nm{font-size:16.5px}
+ .recipe{padding:24px 20px 22px 52px}.recipe::before{left:36px}.snap{transform:rotate(1.5deg)}
 }
-@media (max-width:860px){header .in{gap:8px;padding:8px 12px}.brand span{display:none}.brand img{width:44px;height:44px;flex-basis:44px}.brand b{font-size:18px;white-space:normal;line-height:1.1}}
-@media (max-width:420px){.brand b{font-size:15px}.cartbtn .w{display:none}.cartbtn{padding:7px 10px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:44px 1fr auto;}.lines .ln>div:last-child{grid-column:2/4;text-align:left}}
+@media (max-width:420px){.brand b{font-size:16px}.cartbtn .w{display:none}.cartbtn{padding:8px 11px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:48px 1fr auto}.lines .ln>div:last-child{grid-column:2/4;text-align:left}.chip{padding:7px 11px 5px;font-size:13.5px}}
 </style>
 </head>
 <body>
 <div class="strip" id="strip">FREE SHIPPING ON ORDERS OF $95 OR MORE</div>
 <header><div class="in">
- <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s Southern Pantry</b><span>Seasoned pretzels · Simpsonville, SC</span></div></a>
+ <a class="brand" href="#/"><img src="https://ojcttimxwjngbcbvqbfb.supabase.co/storage/v1/object/public/shop/logo.jpg" alt="Mama Hen's Southern Pantry logo"><div><b>Mama Hen’s</b><span>Southern Pantry, Simpsonville SC</span></div></a>
  <button class="menubtn" onclick="document.querySelector('nav').classList.toggle('open')" aria-label="Menu">☰</button>
  <nav id="nav"><a href="#/">Home</a><a href="#/shop">Shop</a><a href="#/shop/party">Party Packs</a><a href="#/where">Where to Buy</a><a href="#/contact">Contact</a></nav>
- <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart">🛒<span class="w"> Cart</span> <span class="n" id="cartN">0</span></button>
+ <button class="cartbtn" onclick="go('#/cart')" aria-label="Cart"><span class="w">Cart</span> <span class="n" id="cartN">0</span></button>
 </div></header>
 <main id="main"><div class="card">Loading…</div></main>
 <footer><div class="in">
- <div><h3>Mama Hen’s Southern Pantry</h3>Hand-seasoned pretzels &amp; candied pecans, made fresh to order.<br>Simpsonville, SC · <a href="tel:8649013714">864-901-3714</a><br><a href="#/contact">Send us a message</a></div>
- <div><h3>Follow &amp; review</h3><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Review us on Google ★★★★★</a></div>
- <div><h3>Info</h3><a href="#/shop">Shop</a> · <a href="#/where">Where to Buy</a><br><a href="#/privacy">Privacy Policy</a> · <a href="#/terms">Terms &amp; Conditions</a></div>
+ <div><h3>Mama Hen’s Southern Pantry</h3>Hand-seasoned pretzels and candied pecans, made fresh to order in Simpsonville, South Carolina.<br><a href="tel:8649013714">864-901-3714</a> or <a href="#/contact">send us a message</a></div>
+ <div><h3>Say hello</h3><a href="https://www.facebook.com/407207006094821" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/mamahenssouthernpantry" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Leave a Google review</a></div>
+ <div><h3>The fine print</h3><a href="#/where">Where to buy</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/terms">Terms and conditions</a></div>
 </div>
-<div class="legal">Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations. But made with love… · © <span id="yr"></span> Mama Hen’s Southern Pantry. All rights reserved.</div></footer>
+<div class="legal">Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations. But made with love. © <span id="yr"></span> Mama Hen’s Southern Pantry.</div></footer>
 <div id="toast"></div>
 <script>
 const API='https://ojcttimxwjngbcbvqbfb.supabase.co/functions/v1/shop';
@@ -208,35 +241,38 @@ window.addEventListener('hashchange',route);
 
 function home(){
   const fav=['honey-mustard','ranch-and-garlic','spicy-honey-mustard','churro'].map(item).filter(Boolean);
-  return `<section class="hero"><div><div class="eyebrow">Fresh small batch pretzels for every occasion</div><h1 class="mt">Seasoned pretzels, made fresh to order — just the way Mama Hen would have done it.</h1>
-   <p class="muted">Every batch is hand-seasoned after you order, then shipped nationwide. Please allow 3–5 days for crafting before we rush it your way. Available in 8oz and 24oz bags, fresh and ready to share.</p>
-   <div class="row mt"><a class="btn pri big" href="#/shop">Shop now</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
-   <img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"></section>
-  <section class="three mt" style="margin-top:28px">
-   <div class="card feat"><div class="i">🥨</div><div><b>Made when you order</b><div class="small muted">Nothing sits on a shelf. Seasoned and bagged by hand for every order.</div></div></div>
-   <div class="card feat"><div class="i">📦</div><div><b>Shipped nationwide</b><div class="small muted">Free shipping on orders of ${money0(S.menu.free_ship_min)} or more${S.menu.pickup?` · free local pickup in ${esc(S.menu.pickup)}`:''}.</div></div></div>
-   <div class="card feat"><div class="i">⭐</div><div><b>5.0 on Google</b><div class="small muted">78+ reviews. <a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Love them? Tell the world.</a></div></div></div>
+  return `<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
+   <h1>Pretzels seasoned by hand, the day you order them.</h1>
+   <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
+   <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>
+   <figure class="snap" style="margin:0"><img src="${IMG}banner.png" alt="Bags of Mama Hen's seasoned pretzels"><figcaption>Honey Mustard is the house favorite</figcaption></figure></div></section>
+  <div class="gingham" style="margin:0 -18px"></div>
+  <section class="promise">
+   <div><h3>Made when you order</h3><p>Nothing waits on a warehouse shelf. Your bags are seasoned and sealed after you check out.</p></div>
+   <div><h3>Shipped anywhere</h3><p>Free shipping when you spend ${money0(S.menu.free_ship_min)} or more${S.menu.pickup?`, or pick up free in ${esc(S.menu.pickup)}`:''}.</p></div>
+   <div><h3>Five stars on Google</h3><p>78 reviews and counting. <a href="https://g.page/r/CWeRXuH4FWPnEB0/review" target="_blank" rel="noopener">Add yours</a>.</p></div>
   </section>
-  ${fav.length?`<section class="mt" style="margin-top:28px"><div class="row"><h2>Fan favorites</h2><span class="sp"></span><a href="#/shop">See all flavors →</a></div><div class="grid mt">${fav.map(i=>pcard(i,'all')).join('')}</div></section>`:''}
-  <section class="two" style="margin-top:28px">
-   <div class="card"><div class="eyebrow">Who is Mama Hen?</div><h2 class="mt">Made with care. Shared with love. Enjoyed by everyone.</h2>
-    <p>Every batch of our irresistible seasoned pretzels starts with a sprinkle of love and a nod to family tradition. Named for my late grandmother, Adelle Hendrix — affectionately called Mama Hen by her grandkids — this brand carries her warmth and down-home spirit in every crunchy twist.</p>
-    <p>From the first delicious bite to the last savory crumb, these pretzels deliver that perfect balance of crispy, crunchy, and mouth-watering seasoning that keeps you reaching back for “just one more.” Whether you’re sharing a bag at a tailgate, pairing with your favorite craft beer, or sneaking a midnight snack, Mama Hen’s Southern Pantry brings a taste of comfort and a hint of Southern charm to every occasion.</p>
-    <p><b>One handful and you’ll understand why Mama Hen would be proud.</b></p></div>
-   <div class="card"><img src="${IMG}spread.png" alt="A spread of Mama Hen's party packs" style="border-radius:10px;margin-bottom:12px">
-    <h3>Pick your size</h3><p class="small muted" style="margin-bottom:0">Party packs make great gifts… or grab some 8oz bags to keep all to yourself — but fair warning, they’ve been known to cause regret when you realize you should’ve gone big with the 24oz bag. Choose wisely!</p></div>
+  ${fav.length?`<div class="sechead"><h2>The ones people reorder</h2><a href="#/shop">See all ${S.menu.items.length} flavors</a></div><div class="grid">${fav.map(i=>pcard(i,'all')).join('')}</div>`:''}
+  <section class="story">
+   <div class="recipe"><h2>Who is Mama Hen?</h2>
+    <p>Every batch starts with a sprinkle of love and a nod to family tradition. Mama Hen’s is named for my late grandmother, Adelle Hendrix, who her grandkids called Mama Hen. Her warmth and down-home spirit go into every crunchy twist.</p>
+    <p>Share a bag at a tailgate, pair one with your favorite craft beer, or sneak a handful at midnight. One handful and you’ll understand why Mama Hen would be proud.</p>
+    <div class="sig">Made with care, shared with love</div></div>
+   <div class="spread"><img src="${IMG}spread.png" alt="Mama Hen's party 6-packs spread on a table">
+    <p>Party packs make great gifts. Or keep a few 8oz bags to yourself, but fair warning: people tend to wish they’d gone big with the 24oz.</p></div>
   </section>`}
 
-function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;
-  return `<div class="p" onclick="openProduct('${i.pid}'${c==='party'?",'6pk'":''})"><div class="im">${img?`<img src="${esc(img)}" alt="${esc(i.name)}" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}</div>
-  <div class="b"><div class="nm">${esc(i.name)}${c==='party'?' 6-Pack':''}</div><div class="pr">${Object.keys(i.sizes).length>1&&c!=='party'?'From ':''}${money0(fromPrice(i,c))}${i.special?` <span class="tag">${esc(i.special)}</span>`:''}${so?' <span class="tag out">Sold out</span>':''}</div></div></div>`}
+function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const hot=(i.cat||'').split(',').includes('spicy');
+  const sz=c==='party'?'Six 4oz bags':Object.keys(i.sizes).map(k=>({'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'bag','pecanJar':'jar'}[k])).join(', ');
+  return `<button class="p" onclick="openProduct('${i.pid}'${c==='party'?",'6pk'":''})" aria-label="${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}</div>
+  <div class="b"><div class="nm">${esc(i.name)}${c==='party'?' 6-pack':''}</div><span class="ptag">${money0(fromPrice(i,c))}</span></div><div class="sub">${hot?'<span class="hot">Spicy</span>, ':''}${sz}</div></button>`}
 function shop(){
   const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort((a,b)=>a.name.localeCompare(b.name));
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
-  const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged fresh when you order. Allow 3–5 days for crafting.';
-  return `<h1>${S.cat==='all'?'Shop':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'Shop')}</h1><p class="muted" style="margin:6px 0 0">${intro}</p>
+  const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
+  return `<h1>${S.cat==='all'?'The pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The pantry')}</h1><p class="muted" style="margin:8px 0 0;max-width:46em">${intro}</p>
   <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
-  ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing here right now — check back soon!</div>'}`}
+  ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
 
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;

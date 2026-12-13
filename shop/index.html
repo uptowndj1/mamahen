@@ -245,7 +245,7 @@ window.addEventListener('hashchange',route);
 
 function home(){
   const fav=['honey-mustard','ranch-and-garlic','spicy-honey-mustard','churro'].map(item).filter(Boolean);
-  return `${LOOKB?`<div class="scene"><img src="${IMG}newlogo.jpg" alt="Mama Hen's Southern Pantry logo on a kitchen shelf with a sack of pretzels"></div>`:''}<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
+  return `<section class="hero"><div class="in"><div><span class="hand">Fresh from Mama Hen’s kitchen</span>
    <h1>Pretzels seasoned by hand, made fresh for every order.</h1>
    <p>Mini twists tossed in one of ${S.menu.items.filter(i=>!(i.cat||'').includes('pecan')).length} small-batch seasonings, bagged fresh and shipped anywhere in the country. Give us 3–5 days to make yours.</p>
    <div class="row mt" style="margin-top:24px"><a class="btn pri big" href="#/shop">Shop flavors</a><a class="btn big" href="#/shop/party">Party 6-packs</a></div></div>

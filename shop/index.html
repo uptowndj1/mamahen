@@ -205,6 +205,8 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 #cartbar .btn.pri{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 @media (min-width:901px){#cartbar{left:auto;right:20px;bottom:20px;width:380px}}
 @media (max-width:900px){.qbtn{font-size:12px;min-width:56px}.qbtn b{font-size:14px}.p .b{padding:10px 10px 2px}.qa{padding:6px 10px 10px}.wall{columns:1}.modal{align-items:flex-end;padding:0}.modal .box{border-radius:14px 14px 0 0;max-height:94vh}main{padding-bottom:90px}}
+.shopintro{margin:12px 0 0;max-width:40em;font-size:20px;line-height:1.45;font-weight:600;color:var(--ink);border-left:6px solid var(--butter);padding:4px 0 4px 16px}
+@media (max-width:900px){.shopintro{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -348,7 +350,7 @@ function shop(){
   const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort((a,b)=>a.name.localeCompare(b.name));
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
-  return `<h1>${S.cat==='all'?'The pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The pantry')}</h1><p class="muted" style="margin:8px 0 0;max-width:46em">${intro}</p>
+  return `<h1>${S.cat==='all'?'The pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The pantry')}</h1><p class="shopintro">${intro}</p>
   <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
   ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
 

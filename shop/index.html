@@ -12,10 +12,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Caveat:wght@600;700&family=Libre+Franklin:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--red:#a12b23;--red-d:#82211b;--ink:#2a2622;--muted:#6b625a;--paper:#ffffff;--wash:#faf6f0;--line:#e7dfd4;--butter:#e9b949;--butter-2:#fdf3d8;--pickle:#4e6b33;--pickle-2:#e7eedf;--kraft:#c39a6b;--red-2:#f7e1de;
+:root{--red:#a12b23;--red-d:#82211b;--ink:#2a2622;--muted:#4f463d;--paper:#ffffff;--wash:#faf6f0;--line:#e7dfd4;--butter:#e9b949;--butter-2:#fdf3d8;--pickle:#4e6b33;--pickle-2:#e7eedf;--kraft:#c39a6b;--red-2:#f7e1de;
 --ging:repeating-linear-gradient(90deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px),repeating-linear-gradient(0deg,rgba(161,43,35,.55) 0 10px,transparent 10px 20px)}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:hidden}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:"Alfa Slab One",Rockwell,Georgia,serif;font-weight:400;margin:0;line-height:1.08;letter-spacing:.005em}
 h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:21px}
 a{color:var(--red)}
@@ -25,7 +25,7 @@ img{max-width:100%;display:block}
 :focus-visible{outline:3px solid var(--butter);outline-offset:2px}
 .hand{font-family:"Caveat",cursive;font-weight:400;letter-spacing:0}
 .gingham{height:14px;background:var(--ging);background-color:#fff}
-.strip{background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:14px;padding:7px 12px}
+.strip{background:var(--ink);color:#fff;text-align:center;font-weight:600;font-size:16px;padding:7px 12px}
 .strip.test{background:#2f5578}
 header{background:#fff;position:sticky;top:0;z-index:20}
 header .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 18px}
@@ -37,31 +37,31 @@ body.tuck .brand img{width:60px;height:60px;flex-basis:60px}
 body.tuck .brand b{font-size:26px}
 .brand span{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1;color:var(--ink);display:block;margin-top:4px}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 11px;border-bottom:3px solid transparent}
+nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:8px 11px;border-bottom:3px solid transparent}
 nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
-.cartbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:9px 15px;font-weight:700;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.cartbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-size:17px;font-weight:700;display:flex;gap:7px;align-items:center;white-space:nowrap}
 .cartbtn:hover{background:var(--red-d)}
-.cartbtn .n{background:#fff;color:var(--red);border-radius:99px;font-size:12.5px;padding:0 8px;font-weight:800}
+.cartbtn .n{background:#fff;color:var(--red);border-radius:99px;font-size:15px;padding:0 8px;font-weight:800}
 .menubtn{display:none;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:6px;padding:4px 10px;font-size:18px}
 main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
-.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:10px 18px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:11px 20px;font-size:17px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:hover{background:var(--wash)}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn.pri:hover{background:var(--red-d);border-color:var(--red-d)}
-.btn.big{padding:13px 24px;font-size:17px}
+.btn.big{padding:14px 26px;font-size:19px}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.ghost{background:transparent;border-color:transparent;color:var(--red);text-decoration:underline;padding-left:4px;padding-right:4px}
-.muted{color:var(--muted)}.small{font-size:14.5px}.tiny{font-size:13px}
+.muted{color:var(--muted)}.small{font-size:16.5px}.tiny{font-size:15px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
-.banner{border-radius:6px;padding:11px 14px;font-size:15px}
+.banner{border-radius:6px;padding:12px 16px;font-size:17px}
 .banner.red{background:var(--red-2);color:var(--red-d)}.banner.green{background:var(--pickle-2);color:var(--pickle)}.banner.gold{background:var(--butter-2);color:#6d5010}
 /* home */
 .hero{background:var(--red);color:#fff;margin:-26px calc(50% - 50vw) 0;padding:52px 18px 60px;position:relative}
 .hero .in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
 .hero h1{color:#fff;font-size:clamp(38px,5.6vw,68px)}
-.hero p{font-size:18.5px;max-width:34em;color:#fbe9e6}
+.hero p{font-size:21px;max-width:34em;color:#fbe9e6}
 .hero .hand{color:var(--butter);font-size:30px;font-weight:700;line-height:1.1;display:block;margin-bottom:14px}
 .hero .btn.pri{background:#fff;color:var(--red);border-color:#fff}.hero .btn.pri:hover{background:var(--butter-2)}
 .hero .btn{background:transparent;color:#fff;border-color:#fff}.hero .btn:hover{background:rgba(255,255,255,.12)}
@@ -71,8 +71,8 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .snap figcaption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-family:"Caveat",cursive;font-weight:700;color:var(--ink);font-size:24px}
 .hero + .gingham{margin:0 -18px}
 .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:40px 0 10px}
-.promise h3{color:var(--red);margin-bottom:6px}
-.promise p{margin:0;color:var(--muted)}
+.promise h3{color:var(--red);margin-bottom:6px;font-size:24px}
+.promise p{margin:0;color:var(--muted);font-size:18px}
 .sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:46px 0 18px}
 .sechead a{font-weight:700}
 .storyband{margin:56px calc(50% - 50vw) -60px;background:#dcc29b;padding:56px 18px 64px;background-image:radial-gradient(rgba(120,80,30,.10) 1px,transparent 1.2px);background-size:7px 7px}
@@ -87,22 +87,22 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .quote{background:#fff;border-radius:6px;padding:18px 20px;border-left:6px solid var(--red);margin:0}
 .quote p{font:400 22px/1.25 "Alfa Slab One",serif;margin:0 0 10px;color:var(--ink)}
 .quote cite{font-style:normal;color:var(--muted);font-size:14px}
-.revbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:14px 22px;font-weight:800;font-size:17px;text-decoration:none;display:inline-flex;gap:10px;align-items:center;margin-top:16px}
+.revbtn{background:var(--red);color:#fff;border:0;border-radius:6px;padding:15px 24px;font-weight:800;font-size:19px;text-decoration:none;display:inline-flex;gap:10px;align-items:center;margin-top:16px}
 .revbtn:hover{background:var(--red-d)}
 .revbtn .g{background:#fff;color:#4285f4;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font:800 16px Arial,sans-serif}
 @media (max-width:900px){.reviews .in,.quotes{grid-template-columns:1fr}}
 .recipe .ruled{line-height:36px;background-image:linear-gradient(transparent 34px,#d6e1ee 34px,#d6e1ee 35px,transparent 35px);background-size:100% 36px}
 .recipe::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:#e9a7a2}
 .recipe h2{line-height:1.1;margin-bottom:18px;color:var(--red)}
-.recipe p{margin:0;font-size:16.5px}
+.recipe p{margin:0;font-size:18px}
 .recipe .sig{font-family:"Caveat",cursive;font-weight:700;color:var(--red);font-size:28px;margin-top:6px}
 .spread img{width:100%;height:400px;object-fit:cover;border:10px solid #fff;box-shadow:0 16px 34px rgba(70,40,10,.28);transform:rotate(1.4deg)}
-.spread p{margin:20px 4px 0;color:#4a3a28;font-weight:600}
+.spread p{margin:20px 4px 0;color:#3d2f20;font-weight:600;font-size:18px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:15px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:18px}
 /* shop */
 .chips{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 24px;border-bottom:3px solid var(--red);padding-left:4px}
-.chip{text-decoration:none;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 15px 6px;font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:0}
+.chip{text-decoration:none;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 15px 6px;font-weight:700;font-size:17px;color:var(--ink);margin-bottom:0}
 .chip:hover{background:var(--butter-2)}
 .chip.on{background:var(--fam,var(--red));border-color:var(--fam,var(--red));color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px 22px}
@@ -111,7 +111,7 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .p:hover .im img{transform:scale(1.04)}
 .p .im .ph{height:100%;display:flex;align-items:center;justify-content:center;font:400 22px "Alfa Slab One",serif;color:var(--red);text-align:center;padding:12px}
 .ptag{flex:0 0 auto;background:var(--kraft);color:#fff;font-weight:800;font-size:14px;padding:4px 10px 4px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);white-space:nowrap}
-.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:3px;font-size:12px;font-weight:800;padding:2px 7px}
+.tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:3px;font-size:14px;font-weight:800;padding:2px 7px}
 .tag.out{background:var(--ink);color:#fff}
 .p .im .tag{position:absolute;top:10px;left:10px}
 .hot{color:var(--red);font-weight:700}
@@ -133,13 +133,13 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 /* cart & checkout */
 .lines .ln{display:grid;grid-template-columns:60px 1fr auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
 .lines .ln img,.lines .ln .ph{width:60px;height:60px;border-radius:4px;object-fit:cover;background:var(--wash)}
-.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15.5px}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:18px}
 .sum .t{font:400 22px "Alfa Slab One",serif}
 .progress{height:10px;background:var(--wash);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
 .progress div{height:100%;background:var(--butter)}
 .layout{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
-label.f{display:block;font-size:14px;font-weight:700;color:var(--ink)}
-label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:16px;color:var(--ink);font-weight:400}
+label.f{display:block;font-size:16.5px;font-weight:700;color:var(--ink)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:5px;padding:11px 12px;border:2px solid var(--line);border-radius:6px;background:#fff;font-size:18px;color:var(--ink);font-weight:400}
 label.f input:focus,label.f textarea:focus{border-color:var(--red);outline:none}
 .fg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .c2{grid-column:span 2}.c3{grid-column:span 3}.c4{grid-column:span 4}.c6{grid-column:span 6}
@@ -148,15 +148,15 @@ label.f input:focus,label.f textarea:focus{border-color:var(--red);outline:none}
 .opt .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);flex:0 0 18px}
 .opt.on .dot{border-color:var(--red);background:radial-gradient(var(--red) 45%,transparent 50%)}
 .stores{columns:3 260px;column-gap:24px}
-.store{break-inside:avoid;margin-bottom:16px;font-size:15px}
-.store b{display:block;font:400 17px "Alfa Slab One",serif;color:var(--ink)}.store b a{color:var(--red)}
+.store{break-inside:avoid;margin-bottom:18px;font-size:17px}
+.store b{display:block;font:400 19px "Alfa Slab One",serif;color:var(--ink)}.store b a{color:var(--red)}
 footer{background:var(--red);color:#fbe9e6;margin-top:50px}
 footer::before{content:"";display:block;height:14px;background:var(--ging);background-color:#fff}
-footer .in{max-width:1180px;margin:0 auto;padding:30px 18px 18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;font-size:15px}
+footer .in{max-width:1180px;margin:0 auto;padding:30px 18px 18px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;font-size:17.5px;line-height:1.7}
 footer a{color:#fff}
 footer h3{color:#fff;font-size:20px;margin-bottom:8px}
-.legal{font-size:13px;color:#f1cbc6;max-width:1180px;margin:0 auto;padding:0 18px 24px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;font-size:15px;display:none;z-index:60;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.legal{font-size:15px;color:#f7dcd8;max-width:1180px;margin:0 auto;padding:0 18px 24px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:13px 20px;border-radius:6px;font-size:17px;display:none;z-index:60;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
 @keyframes s{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -167,44 +167,44 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
  .modal .box{grid-template-columns:1fr}.modal .box .im{max-height:300px;overflow:hidden}
  footer .in{grid-template-columns:1fr}
  header .in{gap:10px;padding:8px 12px}.brand img{width:72px;height:72px;flex-basis:72px}body.tuck .brand img{width:46px;height:46px;flex-basis:46px}.brand b{font-size:24px;white-space:normal}body.tuck .brand b{font-size:20px}.brand span{display:none}
- .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}.p .nm{font-size:16.5px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:22px 14px}.p .nm{font-size:18.5px}
  .recipe{padding:24px 20px 22px 52px}.recipe::before{left:36px}.snap{transform:rotate(1.5deg)}
 }
-@media (max-width:420px){.brand b{font-size:20px}body.tuck .brand b{font-size:17px}.cartbtn .w{display:none}.cartbtn{padding:8px 11px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:48px 1fr auto}.lines .ln>div:last-child{grid-column:2/4;text-align:left}.chip{padding:7px 11px 5px;font-size:13.5px}}
+@media (max-width:420px){.brand b{font-size:20px}body.tuck .brand b{font-size:17px}.cartbtn .w{display:none}.cartbtn{padding:8px 11px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:48px 1fr auto}.lines .ln>div:last-child{grid-column:2/4;text-align:left}.chip{padding:8px 12px 6px;font-size:16px}}
 
 /* flavor families */
 .fam-sav{--fam:#4e6b33;--fam2:#e7eedf}.fam-hot{--fam:#a12b23;--fam2:#f7e1de}.fam-swt{--fam:#9b4a78;--fam2:#f6e4ee}.fam-cmb{--fam:#b07a12;--fam2:#fbefd2}.fam-pec{--fam:#7a5233;--fam2:#efe3d6}
 .p{display:flex;flex-direction:column;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line);overflow:hidden;border-top:6px solid var(--fam)}
 .p .pimg{border:0;padding:0;background:none;display:block;width:100%;cursor:pointer}
 .p .im{border-radius:0}
-.p .fam{position:absolute;right:8px;bottom:8px;background:var(--fam);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.p .fam{position:absolute;right:8px;bottom:8px;background:var(--fam);color:#fff;font-size:15px;font-weight:800;padding:3px 10px;border-radius:99px}
 .p .b{padding:12px 12px 4px}
-.p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 19px/1.15 "Alfa Slab One",serif}
+.p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 21px/1.15 "Alfa Slab One",serif}
 .p .nm:hover{color:var(--fam)}
 .qa{display:flex;gap:6px;padding:8px 12px 12px;margin-top:auto;flex-wrap:wrap}
-.qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:6px 4px;font-size:13px;font-weight:700;line-height:1.1}
-.qbtn b{font-size:15.5px}
+.qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:7px 4px;font-size:15px;font-weight:700;line-height:1.15}
+.qbtn b{font-size:18px}
 .qbtn:hover{background:var(--fam);color:#fff}
 .qbtn:disabled{opacity:.4;cursor:default}
-.mfam{align-self:flex-start;background:var(--fam);color:#fff;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+.mfam{align-self:flex-start;background:var(--fam);color:#fff;font-size:16px;font-weight:800;padding:4px 12px;border-radius:99px}
 .mquote{margin:0;background:var(--butter-2);border-left:5px solid var(--butter);padding:10px 14px;border-radius:4px}
-.mquote blockquote{margin:0;font:400 16px/1.3 "Alfa Slab One",serif}
-.mquote figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.mquote blockquote{margin:0;font:400 18px/1.3 "Alfa Slab One",serif}
+.mquote figcaption{font-size:15px;color:var(--muted);margin-top:4px}
 /* review wall */
 .reviews .in{grid-template-columns:1fr;gap:26px}
-.rvhead{max-width:44em}
+.rvhead{max-width:44em;font-size:19px}
 .wall{columns:3 260px;column-gap:18px}
 .quote{break-inside:avoid;background:#fff;border-radius:6px;padding:18px 20px;margin:0 0 18px;border-left:6px solid var(--red);box-shadow:0 2px 0 rgba(120,80,20,.12)}
 .quote.q1{border-left-color:var(--pickle)}.quote.q2{border-left-color:var(--butter)}
-.quote blockquote{margin:0 0 10px;font:400 19px/1.3 "Alfa Slab One",serif;color:var(--ink)}
-.quote figcaption{color:var(--muted);font-size:14px}
+.quote blockquote{margin:0 0 10px;font:400 21px/1.3 "Alfa Slab One",serif;color:var(--ink)}
+.quote figcaption{color:var(--muted);font-size:16px}
 /* sticky cart bar */
 #cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px;margin:0 auto}
 #cartbar[hidden]{display:none}
 #cartbar div{flex:1;display:flex;gap:10px;align-items:baseline}#cartbar span{color:#f3d9a0;font-weight:700}
 #cartbar .btn.pri{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 @media (min-width:901px){#cartbar{left:auto;right:20px;bottom:20px;width:380px}}
-@media (max-width:900px){.qbtn{font-size:12px;min-width:56px}.qbtn b{font-size:14px}.p .b{padding:10px 10px 2px}.qa{padding:6px 10px 10px}.wall{columns:1}.modal{align-items:flex-end;padding:0}.modal .box{border-radius:14px 14px 0 0;max-height:94vh}main{padding-bottom:90px}}
+@media (max-width:900px){.qbtn{font-size:14px;min-width:56px}.qbtn b{font-size:16.5px}.p .b{padding:10px 10px 2px}.qa{padding:6px 10px 10px}.wall{columns:1}.modal{align-items:flex-end;padding:0}.modal .box{border-radius:14px 14px 0 0;max-height:94vh}main{padding-bottom:90px}}
 .shopintro{margin:12px 0 0;max-width:40em;font-size:20px;line-height:1.45;font-weight:600;color:var(--ink);border-left:6px solid var(--butter);padding:4px 0 4px 16px}
 @media (max-width:900px){.shopintro{font-size:17.5px}}
 </style>

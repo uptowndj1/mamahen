@@ -104,17 +104,13 @@ main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
 .chips{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0 24px;border-bottom:3px solid var(--red);padding-left:4px}
 .chip{text-decoration:none;background:var(--wash);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;padding:8px 15px 6px;font-weight:700;font-size:14.5px;color:var(--ink);margin-bottom:0}
 .chip:hover{background:var(--butter-2)}
-.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.chip.on{background:var(--fam,var(--red));border-color:var(--fam,var(--red));color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:30px 22px}
-.p{display:flex;flex-direction:column;cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit}
 .p .im{aspect-ratio:1;background:var(--wash);overflow:hidden;border-radius:4px;position:relative}
 .p .im img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .p:hover .im img{transform:scale(1.04)}
 .p .im .ph{height:100%;display:flex;align-items:center;justify-content:center;font:400 22px "Alfa Slab One",serif;color:var(--red);text-align:center;padding:12px}
-.p .b{padding:12px 2px 0;display:flex;gap:10px;align-items:flex-start}
-.p .nm{font:400 19px/1.15 "Alfa Slab One",serif;flex:1}
 .ptag{flex:0 0 auto;background:var(--kraft);color:#fff;font-weight:800;font-size:14px;padding:4px 10px 4px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);white-space:nowrap}
-.p .sub{font-size:13.5px;color:var(--muted);padding:2px 2px 0}
 .tag{display:inline-block;background:var(--butter);color:var(--ink);border-radius:3px;font-size:12px;font-weight:800;padding:2px 7px}
 .tag.out{background:var(--ink);color:#fff}
 .p .im .tag{position:absolute;top:10px;left:10px}
@@ -175,6 +171,40 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
  .recipe{padding:24px 20px 22px 52px}.recipe::before{left:36px}.snap{transform:rotate(1.5deg)}
 }
 @media (max-width:420px){.brand b{font-size:20px}body.tuck .brand b{font-size:17px}.cartbtn .w{display:none}.cartbtn{padding:8px 11px}.c2,.c3,.c4{grid-column:span 6}.lines .ln{grid-template-columns:48px 1fr auto}.lines .ln>div:last-child{grid-column:2/4;text-align:left}.chip{padding:7px 11px 5px;font-size:13.5px}}
+
+/* flavor families */
+.fam-sav{--fam:#4e6b33;--fam2:#e7eedf}.fam-hot{--fam:#a12b23;--fam2:#f7e1de}.fam-swt{--fam:#9b4a78;--fam2:#f6e4ee}.fam-cmb{--fam:#b07a12;--fam2:#fbefd2}.fam-pec{--fam:#7a5233;--fam2:#efe3d6}
+.p{display:flex;flex-direction:column;background:#fff;border-radius:6px;box-shadow:0 0 0 1px var(--line);overflow:hidden;border-top:6px solid var(--fam)}
+.p .pimg{border:0;padding:0;background:none;display:block;width:100%;cursor:pointer}
+.p .im{border-radius:0}
+.p .fam{position:absolute;right:8px;bottom:8px;background:var(--fam);color:#fff;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+.p .b{padding:12px 12px 4px}
+.p .nm{background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);font:400 19px/1.15 "Alfa Slab One",serif}
+.p .nm:hover{color:var(--fam)}
+.qa{display:flex;gap:6px;padding:8px 12px 12px;margin-top:auto;flex-wrap:wrap}
+.qbtn{flex:1 1 0;min-width:68px;display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--fam);background:var(--fam2);color:var(--ink);border-radius:6px;padding:6px 4px;font-size:13px;font-weight:700;line-height:1.1}
+.qbtn b{font-size:15.5px}
+.qbtn:hover{background:var(--fam);color:#fff}
+.qbtn:disabled{opacity:.4;cursor:default}
+.mfam{align-self:flex-start;background:var(--fam);color:#fff;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:99px}
+.mquote{margin:0;background:var(--butter-2);border-left:5px solid var(--butter);padding:10px 14px;border-radius:4px}
+.mquote blockquote{margin:0;font:400 16px/1.3 "Alfa Slab One",serif}
+.mquote figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+/* review wall */
+.reviews .in{grid-template-columns:1fr;gap:26px}
+.rvhead{max-width:44em}
+.wall{columns:3 260px;column-gap:18px}
+.quote{break-inside:avoid;background:#fff;border-radius:6px;padding:18px 20px;margin:0 0 18px;border-left:6px solid var(--red);box-shadow:0 2px 0 rgba(120,80,20,.12)}
+.quote.q1{border-left-color:var(--pickle)}.quote.q2{border-left-color:var(--butter)}
+.quote blockquote{margin:0 0 10px;font:400 19px/1.3 "Alfa Slab One",serif;color:var(--ink)}
+.quote figcaption{color:var(--muted);font-size:14px}
+/* sticky cart bar */
+#cartbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--ink);color:#fff;border-radius:10px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:520px;margin:0 auto}
+#cartbar[hidden]{display:none}
+#cartbar div{flex:1;display:flex;gap:10px;align-items:baseline}#cartbar span{color:#f3d9a0;font-weight:700}
+#cartbar .btn.pri{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+@media (min-width:901px){#cartbar{left:auto;right:20px;bottom:20px;width:380px}}
+@media (max-width:900px){.qbtn{font-size:12px;min-width:56px}.qbtn b{font-size:14px}.p .b{padding:10px 10px 2px}.qa{padding:6px 10px 10px}.wall{columns:1}.modal{align-items:flex-end;padding:0}.modal .box{border-radius:14px 14px 0 0;max-height:94vh}main{padding-bottom:90px}}
 </style>
 </head>
 <body>
@@ -192,6 +222,7 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
  <div><h3>The fine print</h3><a href="#/where">Where to buy</a><br><a href="#/privacy">Privacy policy</a><br><a href="#/terms">Terms and conditions</a></div>
 </div>
 <div class="legal">Processed and prepared by a home-based food production operation that is not subject to South Carolina’s food safety regulations. But made with love. © <span id="yr"></span> Mama Hen’s Southern Pantry.</div></footer>
+<div id="cartbar" hidden><div><b id="cbN"></b><span id="cbT"></span></div><button class="btn pri" onclick="go('#/cart')">View cart</button></div>
 <div id="toast"></div>
 <script>
 const API='https://ojcttimxwjngbcbvqbfb.supabase.co/functions/v1/shop';
@@ -223,7 +254,7 @@ const item=pid=>S.menu&&S.menu.items.find(i=>i.pid===pid);
 function inCat(i,c){if(c==='all')return true;if(c==='special')return !!i.special;if(c==='party')return !!i.sizes['6pk'];return (i.cat||'').split(',').includes(c)}
 function fromPrice(i,c){const ks=Object.keys(i.sizes).filter(k=>c==='party'?k==='6pk':true);return Math.min(...ks.map(k=>i.sizes[k].price))}
 function soldOut(i){return Object.values(i.sizes).every(s=>s.avail===0)}
-function cartN(){const n=S.cart.reduce((a,l)=>a+l.qty,0);$('#cartN').textContent=n}
+function cartN(){const n=S.cart.reduce((a,l)=>a+l.qty,0);$('#cartN').textContent=n;const b=$('#cartbar');if(!b)return;const h=location.hash;const show=n>0&&S.menu&&!/^#\/(cart|checkout|thanks)/.test(h);b.hidden=!show;if(show){$('#cbN').textContent=n+(n===1?' item':' items');$('#cbT').textContent=money(priced().sub)}}
 function priced(){let sub=0;const lines=S.cart.map(l=>{const i=item(l.pid),s=i&&i.sizes[l.item];if(!s)return null;sub+=s.price*l.qty;return {...l,i,s}}).filter(Boolean);return {lines,sub:Math.round(sub*100)/100}}
 function addToCart(pid,it,q){q=Math.max(1,Math.floor(+q||1));const i=item(pid),s=i.sizes[it];const ex=S.cart.find(l=>l.pid===pid&&l.item===it);const have=ex?ex.qty:0;
   if(s.avail!=null&&have+q>s.avail){toast(`Sorry — only ${s.avail} ${LBL[it]}${s.avail===1?'':'s'} of ${i.name} left right now.`,true);return false}
@@ -254,6 +285,7 @@ function route(){
   $('#main').innerHTML=html;
   if(!path.startsWith('/p/'))window.scrollTo(0,0);
   if(path==='/checkout')ckAfter();
+  cartN();
 }
 window.addEventListener('hashchange',route);
 
@@ -282,34 +314,54 @@ function home(){
   </section></div>`}
 
 const REVIEW='https://g.page/r/CWeRXuH4FWPnEB0/review';
-function revBand(){return `<section class="reviews"><div class="in"><div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-  <h2>Hooked on a flavor? Tell the world.</h2>
-  <p>We’re a one-person, hand-made shop, and every Google review helps a neighbor find us. It takes about 30 seconds: tap the stars and say which flavor got you.</p>
+const REVIEWS=[
+ {q:"Tried them in South Carolina and loved them, got back to Ohio and had to order more.",n:"Jeremy"},
+ {q:"The Movie Night Pretzels… are the best seasoned pretzels I’ve ever eaten.",n:"John Gault",pid:"movie-night-mix"},
+ {q:"I’m not a pretzel person, but these are my go-to snack! Boardwalk is my favorite.",n:"Laurie Bond",pid:"boardwalk-style"},
+ {q:"Best tasting pretzels ever. Just finished my bag of Sweet Thai Chili.",n:"Darrell L",pid:"sweet-thai-chili"},
+ {q:"Hands down the best pretzels you will ever eat! The Island Pineapple are by far my favorite.",n:"Jacob Foster",pid:"island-pineapple"},
+ {q:"My favorite pretzels! Orders filled quickly and they offer local pick up.",n:"Chrissy Kohler"},
+ {q:"The dill pickle and Buffalo Ranch pretzels are our favorites.",n:"Melanie Smith",pid:"dill-pickle"},
+ {q:"We get them all the time! Garlic Parm is our favorite!!",n:"Eileen B",pid:"garlic-parmesan"},
+ {q:"We love these pretzels and so do our customers!",n:"Lynda Ann Price, Highroads Tasting Room"},
+ {q:"Mama Hen’s has earned a permanent spot in our snack rotation.",n:"Scot Smith",pid:"movie-butter"},
+ {q:"Best pretzels I’ve ever had!!!!!!",n:"Sean Smith"},
+ {q:"The garlic parm is my favorite with the white cheddar in runner up!",n:"Jessica Riley",pid:"white-cheddar"}];
+const revFor=pid=>REVIEWS.find(r=>r.pid===pid)||(pid==='buffalo-ranch'?REVIEWS[6]:null);
+function revBand(){const pick=REVIEWS.slice(0,9);
+ return `<section class="reviews"><div class="in"><div class="rvhead"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+  <h2>78 Google reviews. A perfect 5.0.</h2>
+  <p>We’re a one-person, hand-made shop, and every Google review helps a neighbor find us. Tap the stars and tell folks which flavor got you.</p>
   <a class="revbtn" href="${REVIEW}" target="_blank" rel="noopener"><span class="g">G</span>Leave a Google review</a></div>
-  <div class="quotes"><blockquote class="quote"><p>“Best pretzels I’ve ever had!!!!!!”</p><cite>Sean Smith, on Google</cite></blockquote>
-  <blockquote class="quote"><p>“Love them!!”</p><cite>Azaria Foster, on Google</cite></blockquote></div></div></section>`}
-function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const hot=(i.cat||'').split(',').includes('spicy');
-  const sz=c==='party'?'Six 4oz bags':Object.keys(i.sizes).map(k=>({'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'bag','pecanJar':'jar'}[k])).join(', ');
-  return `<button class="p" onclick="openProduct('${i.pid}'${c==='party'?",'6pk'":''})" aria-label="${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}</div>
-  <div class="b"><div class="nm">${esc(i.name)}${c==='party'?' 6-pack':''}</div><span class="ptag">${money0(fromPrice(i,c))}</span></div><div class="sub">${hot?'<span class="hot">Spicy</span>, ':''}${sz}</div></button>`}
+  <div class="wall">${pick.map((r,ix)=>{const it=r.pid&&item(r.pid);return `<figure class="quote q${ix%3}"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}${it?` on <a href="#/p/${r.pid}">${esc(it.name)}</a>`:''}</figcaption></figure>`}).join('')}</div></div></section>`}
+const FAM={savory:['Savory','fam-sav'],spicy:['Spicy','fam-hot'],sweet:['Sweet','fam-swt'],combo:['Combo','fam-cmb'],pecan:['Candied pecans','fam-pec']};
+const fam=i=>{const c=(i.cat||'savory').split(',');return FAM[c.includes('spicy')?'spicy':c[0]]||FAM.savory};
+const SHORT={'8oz':'8oz','24oz':'24oz','6pk':'6-pack','pecan':'Bag','pecanJar':'Jar'};
+function quick(pid,k){if(addToCart(pid,k,1))route()}
+function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
+  const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
+  const open=`openProduct('${i.pid}'${c==='party'?",'6pk'":''})`;
+  return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
+  <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button></div>
+  <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
 function shop(){
   const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort((a,b)=>a.name.localeCompare(b.name));
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
   return `<h1>${S.cat==='all'?'The pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The pantry')}</h1><p class="muted" style="margin:8px 0 0;max-width:46em">${intro}</p>
-  <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
+  <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
   ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
 
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
   const m=document.createElement('div');m.className='modal';
   const draw=()=>{const s=i.sizes[sel],out=s.avail===0,img=sel==='6pk'&&i.img6?i.img6:i.img;
-    m.innerHTML=`<div class="box" style="position:relative"><button class="x" aria-label="Close">×</button><div class="im">${img?`<img src="${esc(img)}" alt="${esc(i.name)}">`:`<div class="ph" style="padding:60px 20px;font:700 26px Fraunces,serif;text-align:center;color:#6f6352">${esc(i.name)}</div>`}</div>
-    <div class="b"><h2>${esc(i.name)}</h2>${i.special?`<div><span class="tag">${esc(i.special)}</span></div>`:''}<p class="small" style="margin:0">${esc(i.blurb)}</p>
+    m.innerHTML=`<div class="box" style="position:relative"><button class="x" aria-label="Close">×</button><div class="im">${img?`<img src="${esc(img)}" alt="${esc(i.name)}">`:`<div class="ph" style="padding:60px 20px;font:400 26px \'Alfa Slab One\',serif;text-align:center;color:#a12b23">${esc(i.name)}</div>`}</div>
+    <div class="b"><div class="mfam ${fam(i)[1]}">${fam(i)[0]}</div><h2>${esc(i.name)}</h2>${i.special?`<div><span class="tag">${esc(i.special)}</span></div>`:''}<p class="small" style="margin:0">${esc(i.blurb)}</p>${(()=>{const r=revFor(i.pid);return r?`<figure class="mquote"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}, on Google ★★★★★</figcaption></figure>`:''})()}
     <div><div class="tiny muted" style="font-weight:700;margin-bottom:6px">SIZE</div><div class="sizes">${ks.map(k=>{const z=i.sizes[k];return `<button class="sz${k===sel?' on':''}" data-k="${k}" ${z.avail===0?'disabled':''}><b>${LBL[k]}</b>${z.price<z.reg?`<s class="tiny muted">${money0(z.reg)}</s> `:''}${money0(z.price)}${z.avail===0?' · sold out':''}</button>`}).join('')}</div></div>
     <div class="row"><div class="qty"><button data-d="-1" aria-label="One less">−</button><input id="mq" type="text" inputmode="numeric" value="${q}" aria-label="Quantity"><button data-d="1" aria-label="One more">+</button></div>
     <button class="btn pri" id="madd" ${out?'disabled':''}>${out?'Sold out':'Add to cart · '+money(s.price*q)}</button></div>
-    <div class="tiny muted">Made fresh to order — allow 3–5 days before it ships.</div></div></div>`;
+    <div class="tiny muted">Made fresh to order. Allow 3–5 days before it ships.</div></div></div>`;
     m.querySelector('.x').onclick=close;m.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
     m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{q=Math.max(1,q+(+b.dataset.d));draw()});
     const qi=m.querySelector('#mq');qi.onchange=()=>{q=Math.max(1,Math.floor(+qi.value.replace(/[^\d]/g,'')||1));draw()};qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();qi.onchange()}};

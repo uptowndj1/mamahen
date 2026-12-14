@@ -328,8 +328,15 @@ const REVIEWS=[
  {q:"We love these pretzels and so do our customers!",n:"Lynda Ann Price, Highroads Tasting Room"},
  {q:"Mama Hen’s has earned a permanent spot in our snack rotation.",n:"Scot Smith",pid:"movie-butter"},
  {q:"Best pretzels I’ve ever had!!!!!!",n:"Sean Smith"},
- {q:"The garlic parm is my favorite with the white cheddar in runner up!",n:"Jessica Riley",pid:"white-cheddar"}];
-const revFor=pid=>REVIEWS.find(r=>r.pid===pid)||(pid==='buffalo-ranch'?REVIEWS[6]:null);
+ {q:"The garlic parm is my favorite with the white cheddar in runner up!",n:"Jessica Riley",pid:"white-cheddar"},
+ {q:"Every single flavor I’ve had has been amazing. I usually buy 5+ bags at a time.",n:"Kaitlyn Shimek"},
+ {q:"Great variety of flavors in both savory or sweet options. 10/10 highly recommend.",n:"Colin Hambrook"},
+ {q:"There’s literally no bad flavor option. All of them are so creative.",n:"Lauren Danielson"},
+ {q:"Huge fan of the ranch and garlic and honey mustard. You can’t miss with any of the options.",n:"Brent Mill",pid:"honey-mustard"},
+ {q:"Love them!!",n:"Azaria Foster"},
+ {q:"These pretzels are absolutely delicious! Fast and courteous. Will definitely order again.",n:"Melanie Smith"}];
+for(let k=REVIEWS.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[REVIEWS[k],REVIEWS[j]]=[REVIEWS[j],REVIEWS[k]]} // new mix on every visit
+const revFor=pid=>REVIEWS.find(r=>r.pid===pid)||(pid==='buffalo-ranch'?REVIEWS.find(r=>r.pid==='dill-pickle'):pid==='ranch-and-garlic'?REVIEWS.find(r=>r.pid==='honey-mustard'):null);
 function revBand(){const pick=REVIEWS.slice(0,9);
  return `<section class="reviews"><div class="in"><div class="rvhead"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
   <h2>78 Google reviews. A perfect 5.0.</h2>

@@ -35,7 +35,7 @@ header::after{content:"";display:block;height:10px;background:var(--ging);backgr
 body.tuck .brand img{width:60px;height:60px;flex-basis:60px}
 .brand b{font:400 38px/1 "Alfa Slab One",serif;display:block;white-space:nowrap;transition:font-size .25s}
 body.tuck .brand b{font-size:26px}
-.brand span{font-family:"Caveat",cursive;font-weight:700;font-size:27px;line-height:1;color:var(--ink);display:block;margin-top:4px}
+.brand span{font:400 19px/1 "Alfa Slab One",serif;color:var(--ink);display:block;margin-top:6px;letter-spacing:.01em}
 nav{display:flex;gap:2px;margin-left:auto;align-items:center}
 nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:8px 11px;border-bottom:3px solid transparent}
 nav a:hover{color:var(--red)}nav a.on{border-bottom-color:var(--red);color:var(--red)}
@@ -273,7 +273,7 @@ function route(){
   let html='';
   if(path==='/review'){location.replace(REVIEW);return}
   if(path.startsWith('/thanks'))html=thanks(P);
-  else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the pantry…</div>';
+  else if(!S.menu)html=S.err?`<div class="banner red">${esc(S.err)}</div>`:'<div class="card"><span class="spin"></span> Loading the Pantry…</div>';
   else if(path==='/'||path==='')html=home();
   else if(path.startsWith('/shop')){S.cat=path.split('/')[2]||'all';html=shop()}
   else if(path.startsWith('/p/')){html=shop();setTimeout(()=>openProduct(decodeURIComponent(path.slice(3))),0)}
@@ -357,7 +357,7 @@ function shop(){
   const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort((a,b)=>a.name.localeCompare(b.name));
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
-  return `<h1>${S.cat==='all'?'The pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The pantry')}</h1><p class="shopintro">${intro}</p>
+  return `<h1>${S.cat==='all'?'The Pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The Pantry')}</h1><p class="shopintro">${intro}</p>
   <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
   ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
 

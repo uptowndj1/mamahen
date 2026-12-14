@@ -353,8 +353,11 @@ function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.i
   return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
   <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button></div>
   <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
+function heatKey(n){let t=0,b=n;if(/^Extra Spicy /.test(b)){t=2;b=b.slice(12)}else if(/^Spicy /.test(b)){t=1;b=b.slice(6)}
+  if(/Extra Spiced/.test(b)){t=2;b=b.replace(/ & Extra Spiced/,'')}else if(/& Spiced/.test(b)){t=1;b=b.replace(/ & Spiced/,'')}return [b,t]}
+function byHeat(a,b){const [x,i]=heatKey(a.name),[y,j]=heatKey(b.name);return x.localeCompare(y)||i-j}
 function shop(){
-  const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort((a,b)=>a.name.localeCompare(b.name));
+  const list=S.menu.items.filter(i=>inCat(i,S.cat)).sort(byHeat);
   const cats=CATS.filter(([k])=>k!=='special'||S.menu.items.some(i=>i.special));
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
   return `<h1>${S.cat==='all'?'The Pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The Pantry')}</h1><p class="shopintro">${intro}</p>

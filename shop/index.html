@@ -188,6 +188,15 @@ footer h3{color:#fff;font-size:20px;margin-bottom:8px}
 .qbtn:hover{background:var(--fam);color:#fff}
 .qbtn:disabled{opacity:.4;cursor:default}
 .mfam{align-self:flex-start;background:var(--fam);color:#fff;font-size:16px;font-weight:800;padding:4px 12px;border-radius:99px}
+.find{display:block;width:100%;max-width:520px;font:inherit;font-size:18px;padding:11px 14px;margin:0 0 20px;border:2px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+.find:focus{outline:none;border-color:var(--red)}
+.grid .p[hidden]{display:none}
+.also{border-top:1px solid var(--line);padding-top:12px}
+.alsog{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.alsob{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:13px;line-height:1.2;color:inherit;text-align:center}
+.alsob img{width:100%;aspect-ratio:1;object-fit:contain}
+.alsob:hover{border-color:var(--red)}
+@media(max-width:520px){.alsog{grid-template-columns:repeat(2,1fr)}}
 .mquote{margin:0;background:var(--butter-2);border-left:5px solid var(--butter);padding:10px 14px;border-radius:4px}
 .mquote blockquote{margin:0;font:400 18px/1.3 "Alfa Slab One",serif}
 .mquote figcaption{font-size:15px;color:var(--muted);margin-top:4px}
@@ -352,7 +361,7 @@ function taste(b){return String(b||'').replace(/\s*Contains:.*$/,'').replace(/Mi
 function pcard(i,c){const so=soldOut(i);const img=c==='party'&&i.img6?i.img6:i.img;const [fl,fc]=fam(i);
   const ks=ORDER.filter(k=>i.sizes[k]&&(c!=='party'||k==='6pk'));
   const open=`openProduct('${i.pid}'${c==='party'?",'6pk'":''})`;
-  return `<div class="p ${fc}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
+  return `<div class="p ${fc}" data-n="${esc(i.name.toLowerCase())}"><button class="pimg" onclick="${open}" aria-label="See ${esc(i.name)}"><div class="im">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:`<div class="ph">${esc(i.name)}</div>`}${so?'<span class="tag out">Sold out</span>':i.special?`<span class="tag">${esc(i.special)}</span>`:''}<span class="fam">${fl}</span></div></button>
   <div class="b"><button class="nm" onclick="${open}">${esc(i.name)}${c==='party'?' 6-pack':''}</button>${i.blurb?`<p class="pdesc">${esc(taste(i.blurb))}</p>`:''}</div>
   <div class="qa">${ks.map(k=>{const z=i.sizes[k];return `<button class="qbtn" ${z.avail===0?'disabled':''} onclick="quick('${i.pid}','${k}')" aria-label="Add one ${esc(i.name)} ${LBL[k]} to cart"><span>+ ${SHORT[k]}</span><b>${money0(z.price)}</b></button>`}).join('')}</div></div>`}
 function heatKey(n){let t=0,b=n;if(/^Extra Spicy /.test(b)){t=2;b=b.slice(12)}else if(/^Spicy /.test(b)){t=1;b=b.slice(6)}
@@ -364,18 +373,23 @@ function shop(){
   const intro={party:'Party size by the 6-pack — six 4oz bags of one flavor (not a variety pack). Perfect gifts for friends, neighbors, wedding guests, teachers and more.',pecan:'Candied pecans in a 6oz zipper bag or a decorated pint jar. Great for gifts!',combo:'Looking for variety…? Two flavors on every pretzel or in every bag.',sweet:'Some prefer savory, some prefer sweet.'}[S.cat]||'Mini twist pretzels, hand-seasoned and bagged after you order. Allow 3–5 days for us to make them.';
   return `<h1>${S.cat==='all'?'The Pantry':esc((CATS.find(c=>c[0]===S.cat)||[])[1]||'The Pantry')}</h1><p class="shopintro">${intro}</p>
   <div class="chips">${cats.map(([k,n])=>`<a class="chip${S.cat===k?' on':''} ${(FAM[k]||[])[1]||''}" href="#/shop${k==='all'?'':'/'+k}">${n}</a>`).join('')}</div>
+  ${list.length>6?`<input id="find" class="find" type="search" placeholder="🔍 Search flavors (try cheese, buffalo, caramel…)" oninput="findF(this.value)" aria-label="Search flavors"><div id="noFind" class="card" hidden>No flavors match that. Try another word.</div>`:''}
   ${list.length?`<div class="grid">${list.map(i=>pcard(i,S.cat)).join('')}</div>`:'<div class="card">Nothing on this shelf right now. Check back soon.</div>'}`}
 
+function findF(v){const w=v.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.grid .p').forEach(c=>{const ok=w.every(x=>(c.dataset.n||'').includes(x));c.hidden=!ok;if(ok)n++});const nf=$('#noFind');if(nf)nf.hidden=n>0}
+function alsoLike(i){const f=fam(i)[0];const pool=S.menu.items.filter(o=>o.pid!==i.pid&&!soldOut(o)&&fam(o)[0]===f);for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}return pool.slice(0,4)}
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
-  const m=document.createElement('div');m.className='modal';
+  const m=document.createElement('div');m.className='modal';const also=alsoLike(i);
   const draw=()=>{const s=i.sizes[sel],out=s.avail===0,img=sel==='6pk'&&i.img6?i.img6:i.img;
     m.innerHTML=`<div class="box" style="position:relative"><button class="x" aria-label="Close">×</button><div class="im">${img?`<img src="${esc(img)}" alt="${esc(i.name)}">`:`<div class="ph" style="padding:60px 20px;font:400 26px \'Alfa Slab One\',serif;text-align:center;color:#a12b23">${esc(i.name)}</div>`}</div>
     <div class="b"><div class="mfam ${fam(i)[1]}">${fam(i)[0]}</div><h2>${esc(i.name)}</h2>${i.special?`<div><span class="tag">${esc(i.special)}</span></div>`:''}<p class="small" style="margin:0">${esc(i.blurb)}</p>${(()=>{const r=revFor(i.pid);return r?`<figure class="mquote"><blockquote>“${esc(r.q)}”</blockquote><figcaption>${esc(r.n)}, on Google ★★★★★</figcaption></figure>`:''})()}
     <div><div class="tiny muted" style="font-weight:700;margin-bottom:6px">SIZE</div><div class="sizes">${ks.map(k=>{const z=i.sizes[k];return `<button class="sz${k===sel?' on':''}" data-k="${k}" ${z.avail===0?'disabled':''}><b>${LBL[k]}</b>${z.price<z.reg?`<s class="tiny muted">${money0(z.reg)}</s> `:''}${money0(z.price)}${z.avail===0?' · sold out':''}</button>`}).join('')}</div></div>
     <div class="row"><div class="qty"><button data-d="-1" aria-label="One less">−</button><input id="mq" type="text" inputmode="numeric" value="${q}" aria-label="Quantity"><button data-d="1" aria-label="One more">+</button></div>
     <button class="btn pri" id="madd" ${out?'disabled':''}>${out?'Sold out':'Add to cart · '+money(s.price*q)}</button></div>
-    <div class="tiny muted">Made fresh to order. Allow 3–5 days before it ships.</div></div></div>`;
+    <div class="tiny muted">Made fresh to order. Allow 3–5 days before it ships.</div>
+    ${also.length?`<div class="also"><div class="tiny muted" style="font-weight:700;margin-bottom:6px">YOU MAY ALSO LIKE</div><div class="alsog">${also.map(o=>`<button class="alsob" data-pid="${o.pid}">${o.img?`<img src="${esc(o.img)}" alt="" loading="lazy">`:''}<span>${esc(o.name)}</span></button>`).join('')}</div></div>`:''}</div></div>`;
+    m.querySelectorAll('.alsob').forEach(b=>b.onclick=()=>{close();openProduct(b.dataset.pid)});
     m.querySelector('.x').onclick=close;m.querySelectorAll('.sz').forEach(b=>b.onclick=()=>{sel=b.dataset.k;draw()});
     m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{q=Math.max(1,q+(+b.dataset.d));draw()});
     const qi=m.querySelector('#mq');qi.onchange=()=>{q=Math.max(1,Math.floor(+qi.value.replace(/[^\d]/g,'')||1));draw()};qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();qi.onchange()}};

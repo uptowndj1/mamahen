@@ -389,6 +389,7 @@ function shop(){
 function findF(v){const w=v.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;document.querySelectorAll('.grid .p').forEach(c=>{const ok=w.every(x=>(c.dataset.n||'').includes(x));c.hidden=!ok;if(ok)n++});const nf=$('#noFind');if(nf)nf.hidden=n>0}
 function alsoLike(i){const f=fam(i)[0];const pool=S.menu.items.filter(o=>o.pid!==i.pid&&!soldOut(o)&&fam(o)[0]===f);for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}return pool.slice(0,4)}
 function openProduct(pid,pick){const i=item(pid);if(!i){toast('That flavor isn’t available right now.',true);return}
+  if(!location.hash.startsWith('#/p/'))logVisit('/p/'+pid);
   const ks=ORDER.filter(k=>i.sizes[k]);let sel=pick&&i.sizes[pick]?pick:(ks.find(k=>i.sizes[k].avail!==0)||ks[0]);let q=1;
   const m=document.createElement('div');m.className='modal';const also=alsoLike(i);
   const draw=()=>{const s=i.sizes[sel],out=s.avail===0,img=sel==='6pk'&&i.img6?i.img6:i.img;

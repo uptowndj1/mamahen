@@ -106,22 +106,23 @@ async function checkCode(){
   S.busy=false;
   if(error){S.err='That code didn’t work. Check the newest email, or send a new code.';render();return}
 }
-async function signOut(){await sb.auth.signOut();S.link=undefined;S.cat=null;S.orders=[];S.codeSent=false;render()}
+async function signOut(){await sb.auth.signOut();S.link=undefined;S.cat=null;S.orders=[];S.inv=[];S.codeSent=false;render()}
 
 /* ---------- data ---------- */
 async function load(){
   if(!S.session)return;
   const uid=S.session.user.id;
-  const [l,c,o]=await Promise.all([
+  const [l,c,o,iv]=await Promise.all([
     sb.from('store_links').select('store,ignored,ships,ship_rates,display_name').eq('user_id',uid).maybeSingle(),
     sb.from('catalog').select('biz,items,updated_at').eq('id',1).maybeSingle(),
-    sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service,placed_by').order('created_at',{ascending:false}).limit(8)
+    sb.from('orders').select('id,created_at,lines,note,total,bags,status,ship_est,ship_boxes,ship_service,placed_by').order('created_at',{ascending:false}).limit(8),
+    sb.from('store_invoices').select('id,token,invoice_no,total,status,sent_at').eq('status','open').order('created_at',{ascending:false}).limit(10)
   ]);
   if(l.error||c.error||o.error){S.loadErr=true}else S.loadErr=false;
   S.link=l.data&&l.data.store&&!l.data.ignored?l.data.store:null;
   S.name=S.link&&l.data.display_name?l.data.display_name:'';
   S.ship=l.data&&l.data.ships?(l.data.ship_rates||{}):null;
-  S.cat=c.data||null;S.orders=o.data||[];
+  S.cat=c.data||null;S.orders=o.data||[];S.inv=(iv&&!iv.error&&iv.data)||[];
   if(S.cat){const ok=new Set();for(const it of S.cat.items)for(const [k] of SIZES)if(it[k])ok.add(it.pid+'|'+k);for(const k in S.qty)if(!ok.has(k))delete S.qty[k];saveCart()}
   render();
 }
@@ -205,6 +206,7 @@ function screen(){
   ${pec.length?'<div class="grp">Pretzels</div>':''}<div class="flv">${pretz.map(row).join('')}</div>
   ${pec.length?`<div class="grp">Candied pecans <span style="text-transform:none;letter-spacing:0;font-weight:500">— 6oz bags in 3s</span></div><div class="flv">${pec.map(row).join('')}</div>`:''}
   <div class="card mt"><label class="field">Note for Mama Hen (optional)<input type="text" id="note" maxlength="500" value="${esc(S.note)}" onchange="S.note=this.value" onkeydown="if(event.key==='Enter')this.blur()"></label></div>
+  ${(S.inv||[]).length?`<div class="card mt" style="border:2px solid var(--red,#a12b23)"><h2>Invoices to pay</h2>${S.inv.map(v=>`<div class="ord"><span>Invoice${v.invoice_no?' #'+esc(v.invoice_no):''} · <b>${money(v.total)}</b></span><span class="spacer"></span><a class="btn" style="background:#a12b23;color:#fff;text-decoration:none" href="https://mamahensproducts.com/pay/?i=${encodeURIComponent(v.id)}&k=${encodeURIComponent(v.token)}">💳 Pay by card</a></div>`).join('')}<div class="small">Venmo or check is still fine too.</div></div>`:''}
   <div class="card mt"><div class="row"><h2>Your store’s recent orders</h2><span class="spacer"></span><button class="btn ghost" onclick="load()">Refresh</button></div>
    ${S.orders.length?S.orders.map(o=>`<div class="ord"><span>${new Date(o.created_at).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}${o.placed_by?` <span class="small">by ${o.placed_by===S.session.user.email?'you':esc(o.placed_by)}</span>`:''}</span><span>· ${o.bags} bags · ${money(o.total)}${o.ship_est!=null?' + ~'+money(o.ship_est)+(o.ship_service==='usps_ground_advantage'?' USPS':o.ship_service==='ups_ground'?' UPS':'')+' shipping':''}</span><span class="spacer"></span>${stPill(o.status)}
      <div class="det">${(o.lines||[]).map(l=>`${esc(byPid[l.pid]?byPid[l.pid].name:l.pid)} ${byPid[l.pid]?sizeLabel(byPid[l.pid],l.s):''} ×${l.q}`).join(' · ')}${o.note?' · Note: '+esc(o.note):''}</div></div>`).join('')
